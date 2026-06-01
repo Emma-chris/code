@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Achievement Unlocked | CareerCode Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-glow {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .particle {
+            position: absolute;
+            background: #00f0ff;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#d1bcff",
+                        "surface-container-highest": "#353437",
+                        "surface": "#131315",
+                        "on-primary": "#00363a",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#201f21",
+                        "primary-fixed": "#7df4ff",
+                        "inverse-primary": "#006970",
+                        "inverse-on-surface": "#313032",
+                        "surface-container-high": "#2a2a2c",
+                        "tertiary-fixed": "#ffd9e0",
+                        "primary-container": "#00f0ff",
+                        "on-secondary-container": "#ddcdff",
+                        "primary": "#dbfcff",
+                        "on-tertiary": "#66002c",
+                        "on-primary-fixed": "#002022",
+                        "on-secondary": "#3c0090",
+                        "on-error": "#690005",
+                        "surface-variant": "#353437",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-tertiary-fixed-variant": "#8f0041",
+                        "on-primary-container": "#006970",
+                        "tertiary-fixed-dim": "#ffb1c3",
+                        "surface-tint": "#00dbe9",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-surface-variant": "#b9cacb",
+                        "tertiary-container": "#ffccd6",
+                        "surface-dim": "#131315",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-surface": "#e5e1e4",
+                        "secondary-container": "#7000ff",
+                        "on-tertiary-fixed": "#3f0019",
+                        "outline-variant": "#3b494b",
+                        "outline": "#849495",
+                        "on-tertiary-container": "#bb0058",
+                        "error": "#ffb4ab",
+                        "background": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "tertiary": "#fff3f4",
+                        "surface-container-low": "#1c1b1d",
+                        "on-background": "#e5e1e4",
+                        "secondary-fixed": "#e9ddff",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "on-secondary-fixed": "#23005b",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-bright": "#39393b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "20px",
+                        "lg": "24px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "max-width-content": "800px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "code-md": ["jetbrainsMono"],
+                        "label-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 fixed top-0 z-50 bg-surface/95 dark:bg-surface/95 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+<div class="font-headline-md text-headline-md font-bold text-primary-fixed-dim tracking-tight">
+            CareerCode Academy
+        </div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed hover:transition-colors duration-200 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed hover:transition-colors duration-200 cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<!-- Main Content Shell -->
+<main class="pt-24 pb-32 min-h-screen relative overflow-hidden">
+<!-- Background Ambient Glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10"></div>
+<div class="max-w-[max-width-content] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<section class="text-center mb-16 relative">
+<div class="absolute inset-0 pointer-events-none" id="particle-container"></div>
+<div class="relative inline-block mb-8 animate-float">
+<div class="absolute inset-0 bg-primary/30 blur-[40px] rounded-full scale-110"></div>
+<img alt="Verified Achievement Badge" class="relative w-48 h-48 md:w-64 md:h-64 object-contain rounded-xl kinetic-glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZVog_EiIL5atTcTFGlsL5qlzQUZ3MEto5TQFqHATMXPw0C1_na0S2uIy6sxvtv1kOYeC0NeBfeJCzUC-i2kyQeRmriNbScLUJfPtrJPpQtWuLehq4SuxHiGQnKavLjq8r7tD-MJG3lIAkl779eqr5GZM2Wv3bwpsLFFEual3H1CpU406R-uqu0e4z96yI6ETygOIaGU8s8m8YKy_APwcJAhA2XlW_g6-5N2B4_7G8t-FA3_GRPEGBpMw7AF777qUSrQLgv8m8UQ"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-display-lg font-bold mb-4 text-primary">
+                    Achievement Unlocked: CareerCode Verified
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Your technical proficiency has been audited and verified by our senior instructors. You are now part of the elite tier of developers.
+                </p>
+</section>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<!-- Skill Breakdown Card -->
+<div class="glass-card rounded-xl p-8 flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-primary-fixed-dim">Verified Skills</h3>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">React Performance Optimization</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">System Design &amp; Scalability</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">Advanced Debugging Patterns</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-on-surface">Cloud Native Architecture</span>
+</li>
+</ul>
+<div class="mt-auto pt-6 border-t border-white/5">
+<div class="flex items-center gap-2 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-sm" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md">Audit ID: CC-9921-XF</span>
+</div>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="grid grid-rows-3 gap-6">
+<!-- Stat Item -->
+<div class="glass-card rounded-xl p-6 flex justify-between items-center group hover:bg-white/5 transition-all">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Global Percentile</p>
+<p class="font-headline-md text-headline-md text-primary font-bold">Top 2%</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<!-- Stat Item -->
+<div class="glass-card rounded-xl p-6 flex justify-between items-center group hover:bg-white/5 transition-all">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Audit Score</p>
+<p class="font-headline-md text-headline-md text-primary font-bold">98/100</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+</div>
+</div>
+<!-- Stat Item -->
+<div class="glass-card rounded-xl p-6 flex justify-between items-center group hover:bg-white/5 transition-all">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Verification Date</p>
+<p class="font-headline-md text-headline-md text-primary font-bold" id="current-date">OCT 24, 2023</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-4">
+<button class="w-full md:w-auto px-8 h-14 bg-primary-container text-on-primary-container font-bold rounded-lg flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_20px_rgba(0,240,255,0.3)]">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                    Share Achievement
+                </button>
+<button class="w-full md:w-auto px-8 h-14 bg-transparent border border-primary text-primary font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/10 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Return to Dashboard
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-highest/80 backdrop-blur-md border-t border-white/10 shadow-[0_-4px_12px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary-container bg-primary/10 rounded-full py-1 px-4 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Verify</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-md text-label-md">Menu</span>
+</div>
+</nav>
+<script>
+        // Set dynamic date
+        const dateEl = document.getElementById('current-date');
+        const options = { year: 'numeric', month: 'short', day: 'numeric' };
+        dateEl.textContent = new Date().toLocaleDateString('en-US', options).toUpperCase();
+
+        // Particle effect
+        function createParticle() {
+            const container = document.getElementById('particle-container');
+            if (!container) return;
+            
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 2;
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const duration = Math.random() * 3 + 2;
+            const delay = Math.random() * 5;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${x}%`;
+            particle.style.top = `${y}%`;
+            particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite alternate`;
+            
+            container.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 2000);
+        }
+
+        setInterval(createParticle, 500);
+    </script>
+</body></html>

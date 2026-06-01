@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerCode | Submission Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-container": "#7000ff",
+                "primary": "#dbfcff",
+                "outline-variant": "#3b494b",
+                "surface-container-low": "#1c1b1d",
+                "surface-tint": "#00dbe9",
+                "surface-dim": "#131315",
+                "on-primary-fixed-variant": "#004f54",
+                "on-tertiary-fixed": "#3f0019",
+                "on-error": "#690005",
+                "on-background": "#e5e1e4",
+                "on-secondary-fixed": "#23005b",
+                "on-secondary": "#3c0090",
+                "surface-container-highest": "#353437",
+                "on-secondary-fixed-variant": "#5700c9",
+                "on-error-container": "#ffdad6",
+                "on-primary": "#00363a",
+                "error-container": "#93000a",
+                "inverse-surface": "#e5e1e4",
+                "on-primary-fixed": "#002022",
+                "background": "#131315",
+                "secondary": "#d1bcff",
+                "secondary-fixed-dim": "#d1bcff",
+                "primary-fixed": "#7df4ff",
+                "error": "#ffb4ab",
+                "primary-container": "#00f0ff",
+                "tertiary-container": "#ffccd6",
+                "on-surface": "#e5e1e4",
+                "inverse-primary": "#006970",
+                "surface-bright": "#39393b",
+                "inverse-on-surface": "#313032",
+                "on-tertiary": "#66002c",
+                "outline": "#849495",
+                "surface": "#131315",
+                "on-surface-variant": "#b9cacb",
+                "tertiary-fixed-dim": "#ffb1c3",
+                "on-primary-container": "#006970",
+                "tertiary-fixed": "#ffd9e0",
+                "on-secondary-container": "#ddcdff",
+                "on-tertiary-fixed-variant": "#8f0041",
+                "tertiary": "#fff3f4",
+                "surface-container-high": "#2a2a2c",
+                "on-tertiary-container": "#bb0058",
+                "secondary-fixed": "#e9ddff",
+                "surface-container-lowest": "#0e0e10",
+                "surface-variant": "#353437",
+                "surface-container": "#201f21",
+                "primary-fixed-dim": "#00dbe9",
+                "neon-cyan": "#00f0ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "xl": "40px",
+                "unit": "4px",
+                "max-width-content": "800px",
+                "margin-desktop": "64px",
+                "lg": "24px",
+                "md": "16px",
+                "margin-mobile": "16px",
+                "gutter": "20px",
+                "sm": "8px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "code-md": ["JetBrains Mono", "monospace"],
+                "body-md": ["Geist", "sans-serif"],
+                "body-sm": ["Geist", "sans-serif"],
+                "label-md": ["Geist", "sans-serif"],
+                "body-lg": ["Geist", "sans-serif"],
+                "headline-lg-mobile": ["Geist", "sans-serif"],
+                "headline-lg": ["Geist", "sans-serif"],
+                "headline-md": ["Geist", "sans-serif"],
+                "display-lg": ["Geist", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0c;
+            color: #e5e1e4;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .kinetic-line {
+            background: linear-gradient(to bottom, #00f0ff, transparent);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .terminal-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #00f0ff;
+            border-radius: 2px;
+        }
+
+        .holographic-badge {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(112, 0, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .holographic-badge::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: sweep 4s infinite;
+        }
+
+        @keyframes sweep {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .pulse-cyan {
+            animation: pulse-cyan 2s infinite;
+        }
+        @keyframes pulse-cyan {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface-dim/70 backdrop-blur-xl border-b border-outline-variant/30 h-16">
+<div class="flex items-center justify-between px-margin-desktop h-full w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<img alt="CareerCode Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uiwS-rzrG2lcF7aoVn7CpW4B5L3zIyNa9KhW2HavMPGt_QStBXi62iCb0aR3vqle_kTPLovSQiKRkDePAjUHQsuTxL31kDBZsTJ1DzqtheL0HSm0h9NG08Bcdus_gtkqwBfHySNTe97vIUH5LdIBHeZ8lXBCm0ndD34K1Huszey-lpdA1dGvUP8hxwqBJZLV4wE073pwyfbjEny8Gwk3w53pHXdx2MWd1v20vV-72kF0TvCTpfRc6uFRQ"/>
+<div class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Curriculum</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Mentors</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Changelog</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-neon-cyan transition-colors" data-icon="search">search</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-neon-cyan transition-colors" data-icon="notifications">notifications</span>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 font-label-md text-label-md font-bold rounded-sm uppercase tracking-wider transition-all active:scale-95">Go Pro</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-max-width-content mx-auto">
+<!-- Verification Status Header -->
+<header class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-neon-cyan rounded-full pulse-cyan"></span>
+<span class="font-label-md text-label-md text-neon-cyan uppercase tracking-widest">System Protocol Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-display-lg font-bold text-on-surface tracking-tighter">Assessment Submitted</h1>
+</div>
+<div class="holographic-badge px-6 py-3 rounded-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-neon-cyan" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md font-bold text-neon-cyan uppercase tracking-tighter">Verification Pending</span>
+</div>
+</div>
+<div class="mt-6 h-px w-full bg-gradient-to-r from-neon-cyan/50 via-outline-variant/20 to-transparent"></div>
+</header>
+<!-- Performance Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<!-- Automated Test Results (Terminal Style) -->
+<section class="glass-card rounded-xl p-6 flex flex-col h-[400px]">
+<div class="flex items-center justify-between mb-4 border-b border-outline-variant/20 pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-neon-cyan" data-icon="terminal">terminal</span>
+                        Unit Diagnostics
+                    </h2>
+<span class="font-code-md text-code-md text-on-surface-variant">v1.0.4rc</span>
+</div>
+<div class="flex-grow terminal-scroll overflow-y-auto space-y-4 pr-2">
+<div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-neon-cyan text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm">Performance Benchmarks</span>
+</div>
+<span class="font-code-md text-code-md text-neon-cyan">142ms</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-neon-cyan text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm">Memory Leak Analysis</span>
+</div>
+<span class="font-code-md text-code-md text-neon-cyan">0.00% Leak</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-neon-cyan text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm">State Management Logic</span>
+</div>
+<span class="font-code-md text-code-md text-neon-cyan">Valid</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="pending">pending</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Edge Case Stress Test</span>
+</div>
+<span class="font-code-md text-code-md text-on-surface-variant">QUEUED</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-neon-cyan text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm">Static Type Verification</span>
+</div>
+<span class="font-code-md text-code-md text-neon-cyan">Clean</span>
+</div>
+</div>
+</section>
+<!-- Performance Metrics (Progress Bars) -->
+<section class="glass-card rounded-xl p-6 flex flex-col justify-between h-[400px]">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="insights">insights</span>
+                        Kinetic Score
+                    </h2>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Code Quality</span>
+<span class="font-code-md text-code-md text-neon-cyan">94%</span>
+</div>
+<div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-neon-cyan w-[94%] neon-glow"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Efficiency</span>
+<span class="font-code-md text-code-md text-neon-cyan">88%</span>
+</div>
+<div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-neon-cyan w-[88%] neon-glow"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-label-md uppercase tracking-wider">Security</span>
+<span class="font-code-md text-code-md text-secondary-container">100%</span>
+</div>
+<div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-full shadow-[0_0_10px_rgba(112,0,255,0.4)]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                        "Your algorithmic complexity is O(log n), exceeding the required O(n) threshold for this module."
+                    </p>
+</div>
+</section>
+</div>
+<!-- Mentor Review Section -->
+<section class="glass-card rounded-xl p-8 mb-12 relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1 kinetic-line"></div>
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="relative">
+<div class="w-16 h-16 rounded-full border-2 border-secondary-container p-1 group-hover:rotate-12 transition-transform duration-500">
+<img alt="Mentor Avatar" class="w-full h-full rounded-full object-cover" data-alt="A professional headshot of a senior software engineer in a dark tech-focused setting. The lighting is moody with subtle cyan and violet highlights on the face. He has a focused, intelligent expression, wearing dark minimalist professional attire, embodying the persona of a high-level technical mentor in a futuristic coding academy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN0AMvStQlubVybURv4EBLurqnghU6qQJk3I_cq3G3EbdItNFYj8h-49jDCHVDKQ9gTYSB6sYYhfgFxTPVMzHDXqtZuWc0MbP2y5-a98skdw3JQOfrwxw8l8gz0JwJ9olQmUWvtwU4MA7VdlttiAuB6hr2tR_l9g0048UJsxTKTfoI0TpTvN7uDWdUQzg8Jvp0nKlD8E3LoCbsylnCRpdvforDZuMO0Y2KUqPzkbstH-pO-H1_cuPBPBzngPRbE3vsK4Vr_Zu9lQ"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container w-6 h-6 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Instructor Qualitative Audit</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-[600px]">
+                        Senior Instructor <span class="text-on-surface font-bold">Marcus Chen</span> is currently performing a deep-dive review of your state architecture and documentation clarity. This human-in-the-loop verification ensures your code isn't just functional, but maintainable.
+                    </p>
+<div class="flex flex-wrap gap-4 items-center">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-neon-cyan" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-surface">ETA: 4 Hours</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary-container" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-surface">Queue Position: #3</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Next Steps -->
+<footer class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="w-full sm:w-auto px-8 py-3 bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface font-label-md text-label-md uppercase tracking-[0.2em] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+                Return to Dashboard
+            </button>
+<div class="relative group w-full sm:w-auto">
+<button class="w-full sm:w-auto px-8 py-3 bg-neon-cyan/20 text-neon-cyan/50 cursor-not-allowed border border-neon-cyan/30 font-label-md text-label-md uppercase tracking-[0.2em] flex items-center justify-center gap-2" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+                    Share Progress
+                    <span class="material-symbols-outlined text-[16px]" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</button>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container-highest text-on-surface text-[10px] px-3 py-1 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap uppercase tracking-widest border border-outline-variant">
+                    Unlocked after verification
+                </div>
+</div>
+</footer>
+</main>
+<!-- Background Atmospheric Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[10%] right-[-5%] w-[500px] h-[500px] bg-neon-cyan/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[5%] left-[-10%] w-[600px] h-[600px] bg-secondary-container/5 rounded-full blur-[150px]"></div>
+<!-- Animated Kinetic Grid Lines -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#00f0ff 0.5px, transparent 0.5px); background-size: 40px 40px;"></div>
+</div>
+<script>
+        // Micro-interactions and subtle animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const terminalLines = document.querySelectorAll('.terminal-scroll > div');
+            terminalLines.forEach((line, index) => {
+                line.style.opacity = '0';
+                line.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    line.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+        });
+    </script>
+</body></html>

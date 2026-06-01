@@ -1,0 +1,123 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Original colors
+        primary: {
+          DEFAULT: '#6366f1',
+          light: '#818cf8',
+          dark: '#4f46e5',
+        },
+        secondary: {
+          DEFAULT: '#0ea5e9',
+          light: '#38bdf8',
+          dark: '#0284c7',
+        },
+        neon: {
+          blue: '#00f3ff',
+          purple: '#b500ff',
+          green: '#00ff66',
+        },
+        dark: {
+          bg: '#0f111a',
+          card: '#1a1d2d',
+          border: '#2e334a',
+        },
+        // Stitched template colors
+        "surface-container": "#201f20",
+        "on-surface": "#e5e2e3",
+        "on-tertiary-fixed-variant": "#454a00",
+        "surface-container-highest": "#353436",
+        "surface-dim": "#131314",
+        "neon-cyan": "#00F0FF",
+        "primary-container": "#00f0ff",
+        "surface-container-low": "#1c1b1c",
+        "on-secondary": "#3c0091",
+        "electric-purple": "#8B5CF6",
+        "outline-variant": "#3b494b",
+        "surface-container-lowest": "#0e0e0f",
+        "on-secondary-fixed": "#23005c",
+        "outline": "#849495",
+        "secondary-fixed": "#e9ddff",
+        "surface-bright": "#3a393a",
+        "on-primary-container": "#006970",
+        "on-tertiary": "#2f3300",
+        "tertiary-fixed": "#dfed1a",
+        "on-error-container": "#ffdad6",
+        "on-error": "#690005",
+        "surface-tint": "#00dbe9",
+        "data-yellow": "#E4F222",
+        "on-tertiary-container": "#5d6400",
+        "on-secondary-fixed-variant": "#5516be",
+        "deep-charcoal": "#0A0A0B",
+        "tertiary-container": "#d6e403",
+        "tertiary-fixed-dim": "#c3d000",
+        "on-primary-fixed-variant": "#004f54",
+        "on-background": "#e5e2e3",
+        "on-primary": "#00363a",
+        "surface-container-high": "#2a2a2b",
+        "inverse-primary": "#006970",
+        "inverse-surface": "#e5e2e3",
+        "secondary-fixed-dim": "#d0bcff",
+        "error-container": "#93000a",
+        "on-surface-variant": "#b9cacb",
+        "border-glass": "rgba(255, 255, 255, 0.08)",
+        "on-secondary-container": "#c4abff",
+        "inverse-on-surface": "#313031",
+        "background": "#131314",
+        "surface-elevated": "#161618",
+        "on-primary-fixed": "#002022",
+        "tertiary": "#f5ff76",
+        "error": "#ffb4ab",
+        "surface-variant": "#353436",
+        "on-tertiary-fixed": "#1b1d00",
+        "primary-fixed-dim": "#00dbe9",
+        "primary-fixed": "#7df4ff",
+        "surface": "#131314",
+        "secondary-container": "#571bc1"
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
+        "label-caps": ["Geist", "sans-serif"],
+        "body-sm": ["Geist", "sans-serif"],
+        "headline-xl": ["Geist", "sans-serif"],
+        "code-md": ["JetBrains Mono", "monospace"],
+        "headline-lg-mobile": ["Geist", "sans-serif"],
+        "headline-lg": ["Geist", "sans-serif"],
+        "body-md": ["Geist", "sans-serif"]
+      },
+      fontSize: {
+        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+      },
+      spacing: {
+        "max-width": "1280px",
+        "gutter": "24px",
+        "margin-mobile": "16px",
+        "unit": "4px",
+        "margin-desktop": "40px"
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'glass-gradient': 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)',
+      },
+      boxShadow: {
+        'neon-blue': '0 0 15px rgba(0, 243, 255, 0.5)',
+        'neon-purple': '0 0 15px rgba(181, 0, 255, 0.5)',
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+      }
+    },
+  },
+  plugins: [],
+}

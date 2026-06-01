@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #0a0a0c;
+      color: #e5e1e4;
+      font-family: 'Geist', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kinetic-line {
+      width: 1px;
+      background: linear-gradient(to bottom, #00f0ff, transparent);
+    }
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      background: #0e0e10;
+      border-left: 2px solid #00f0ff;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #131315;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #353437;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#5700c9",
+            "primary-container": "#00f0ff",
+            "inverse-on-surface": "#313032",
+            "tertiary-container": "#ffccd6",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "primary-fixed": "#7df4ff",
+            "outline-variant": "#3b494b",
+            "tertiary-fixed-dim": "#ffb1c3",
+            "on-tertiary-fixed-variant": "#8f0041",
+            "error": "#ffb4ab",
+            "tertiary-fixed": "#ffd9e0",
+            "on-tertiary-container": "#bb0058",
+            "on-primary": "#00363a",
+            "secondary-fixed-dim": "#d1bcff",
+            "surface": "#131315",
+            "inverse-surface": "#e5e1e4",
+            "surface-bright": "#39393b",
+            "primary-fixed-dim": "#00dbe9",
+            "on-tertiary-fixed": "#3f0019",
+            "on-surface": "#e5e1e4",
+            "outline": "#849495",
+            "on-primary-fixed-variant": "#004f54",
+            "on-secondary-container": "#ddcdff",
+            "secondary-container": "#7000ff",
+            "secondary-fixed": "#e9ddff",
+            "surface-variant": "#353437",
+            "secondary": "#d1bcff",
+            "on-tertiary": "#66002c",
+            "surface-container-high": "#2a2a2c",
+            "on-surface-variant": "#b9cacb",
+            "on-secondary": "#3c0090",
+            "inverse-primary": "#006970",
+            "tertiary": "#fff3f4",
+            "surface-container-highest": "#353437",
+            "surface-container-lowest": "#0e0e10",
+            "on-background": "#e5e1e4",
+            "surface-container": "#201f21",
+            "primary": "#dbfcff",
+            "surface-dim": "#131315",
+            "on-secondary-fixed": "#23005b",
+            "background": "#131315",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#002022",
+            "surface-tint": "#00dbe9",
+            "surface-container-low": "#1c1b1d",
+            "on-primary-container": "#006970"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "max-width-content": "800px",
+            "margin-mobile": "16px",
+            "margin-desktop": "64px",
+            "sm": "8px",
+            "md": "16px",
+            "unit": "4px",
+            "xs": "4px",
+            "lg": "24px",
+            "gutter": "20px",
+            "xl": "40px"
+          },
+          "fontFamily": {
+            "label-md": ["Geist"],
+            "headline-lg": ["Geist"],
+            "body-lg": ["Geist"],
+            "headline-lg-mobile": ["Geist"],
+            "display-lg": ["Geist"],
+            "code-md": ["jetbrainsMono"],
+            "headline-md": ["Geist"],
+            "body-md": ["Geist"],
+            "body-sm": ["Geist"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low/40 backdrop-blur-lg border-r border-white/10 z-50 hidden md:flex flex-col py-lg">
+<div class="px-md mb-xl">
+<h1 class="font-headline-sm text-primary font-black text-[24px]">CareerCode</h1>
+<p class="text-on-surface-variant font-label-md text-label-md opacity-70">Developer Forum</p>
+</div>
+<nav class="flex-1 flex flex-col gap-sm overflow-y-auto">
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Trending</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-md text-label-md">My Posts</span>
+</a>
+<!-- Active Item -->
+<a class="bg-primary/10 text-primary border-r-2 border-primary flex items-center gap-md p-md" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Code Showcase</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Mentor Corner</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-md rounded-lg hover:brightness-110 transition-all shadow-[0_0_15px_rgba(112,0,255,0.3)]">
+        Pro Upgrade
+      </button>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-margin-desktop py-md w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 md:pl-72">
+<div class="flex items-center gap-lg">
+<div class="hidden lg:block relative">
+<input class="bg-surface-container-highest border-none rounded-full py-sm px-xl pl-xl text-body-sm w-64 focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search discussions..." type="text"/>
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">forum</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-full active:scale-95 transition-transform">
+        Start Discussion
+      </button>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRHPAuqfiuYsIxpO1B0KAh--KC-_OQGecvUn73kr_3IKCKstdcw_0DvkZh_vTzXgVeKroF6C_QqP_OjzlaF6kIEMyGCyt_fPjMrUL7RIZpmJHjdZv6haoMrzj5fqiSWV788FuFQRSKMI2KZBCtV5lY6vJLaWvZ3rXVGxJlYHexihph0WYbax830qWvXly2DbsIfvMazGZY8TWNbGwwQ8XRZApY79zv3CPaOiA_EBG7X0neX6np5UZArBUOttPe9UbNaBdlvclRZQ"/>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="md:pl-64 flex flex-col lg:flex-row gap-lg px-margin-mobile md:px-margin-desktop py-lg max-w-[1440px] mx-auto">
+<!-- Discussion Content Canvas -->
+<section class="flex-1 max-w-max-width-content mx-auto w-full">
+<!-- Thread Header -->
+<div class="mb-lg">
+<div class="flex gap-sm mb-md">
+<span class="bg-surface-container-high px-sm py-xs rounded font-code-md text-[12px] text-primary-container">#typescript</span>
+<span class="bg-surface-container-high px-sm py-xs rounded font-code-md text-[12px] text-on-surface-variant">#architecture</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-md leading-tight">Optimizing Large-Scale State Management in Next.js 14 with Server Actions</h2>
+<!-- Post Meta -->
+<div class="flex items-center gap-md">
+<img alt="Author" class="w-12 h-12 rounded-full border-2 border-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwaPnl9YA-9RhQHl7F0N1hOM4_1APqC-B5OmPv8XhmB3pgmpxp1WWrIjcQLXbNk7Y8C2d-nfGu1f489O9jbr-AQ5pQv-wtMU1xh701ezqDbyaHkKvtgvryQ9AfX3KTTFPyDWRJSZTmkS6UliGxZtpst9dYC9EhjUIdjDktfwiNuhG44xKQ0hV5mFd4w9gQJYO2YSXuL-IST9bnMC-zAYSvAzRVJLAQcHQFlZX58S5xxenaJef-RcJjcLCS1f8TGP-lT6fwnPEF9A"/>
+<div>
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-label-md text-on-surface">Alex Rivera</span>
+<span class="bg-primary/20 text-primary-container text-[10px] px-xs rounded border border-primary/30 uppercase tracking-widest font-bold">Pro</span>
+</div>
+<span class="text-body-sm text-on-surface-variant opacity-60">Posted 4 hours ago • 12 min read</span>
+</div>
+</div>
+</div>
+<!-- Original Post Body -->
+<article class="glass-card rounded-xl p-lg mb-xl shadow-xl">
+<div class="font-body-md text-body-md text-on-surface space-y-md leading-relaxed">
+<p>Over the past few weeks, our team has been migrating our legacy Redux store to a more localized state management pattern leveraging React Server Components and Next.js 14 Server Actions. The performance gains are massive, but the architectural shift requires a new mental model.</p>
+<h3 class="font-headline-md text-headline-md text-primary mt-lg">The Hydration Problem</h3>
+<p>Traditional SPAs often suffer from "hydration bloat". By shifting validation and initial fetching to the server, we've reduced our client-side bundle size by roughly 45%.</p>
+<!-- Code Block Example -->
+<div class="code-block rounded-lg p-md my-lg overflow-x-auto">
+<div class="flex justify-between items-center mb-sm">
+<span class="text-[12px] text-on-surface-variant font-code-md">actions.ts</span>
+<button class="material-symbols-outlined text-body-sm text-on-surface-variant hover:text-primary">content_copy</button>
+</div>
+<pre class="text-code-md leading-6 text-on-surface-variant"><code><span class="text-secondary">export async function</span> <span class="text-primary-container">updateUserPreferences</span>(formData: <span class="text-tertiary-fixed-dim">FormData</span>) {
+  <span class="text-secondary">"use server"</span>;
+  
+  <span class="text-outline">const</span> rawData = {
+    theme: formData.get(<span class="text-on-secondary-container">'theme'</span>),
+    notifications: formData.get(<span class="text-on-secondary-container">'enabled'</span>) === <span class="text-on-secondary-container">'on'</span>
+  };
+
+  <span class="text-outline">const</span> validated = <span class="text-primary-container">PreferenceSchema</span>.safeParse(rawData);
+  <span class="text-secondary">if</span> (!validated.success) <span class="text-secondary">return</span> { <span class="text-error">error</span>: <span class="text-on-secondary-container">'Invalid Data'</span> };
+
+  <span class="text-secondary">await</span> <span class="text-primary-container">db.user.update</span>({
+    where: { id: <span class="text-primary-container">session.user.id</span> },
+    data: validated.data
+  });
+
+  <span class="text-primary-container">revalidatePath</span>(<span class="text-on-secondary-container">'/settings'</span>);
+}</code></pre>
+</div>
+<p>The beauty of this approach is the automatic revalidation. No more manual cache invalidation logic scattered across your components. Have any of you found edge cases with concurrent mutations in this pattern?</p>
+</div>
+<!-- Social Actions -->
+<div class="mt-xl pt-lg border-t border-white/10 flex items-center gap-xl">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary-container transition-colors group">
+<span class="material-symbols-outlined group-active:scale-125 transition-transform">thumb_up</span>
+<span class="font-label-md text-label-md">124</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">32 Replies</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-md text-label-md">Save</span>
+</button>
+<button class="ml-auto material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">share</button>
+</div>
+</article>
+<!-- Comments Section -->
+<section class="space-y-lg mb-xl">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="font-headline-md text-headline-md text-on-surface">Discussion <span class="text-on-surface-variant font-body-md ml-sm opacity-50">(32)</span></h4>
+<div class="flex items-center gap-sm bg-surface-container-low p-xs rounded-lg">
+<button class="px-md py-xs bg-primary/10 text-primary rounded-md font-label-md text-[11px]">HOT</button>
+<button class="px-md py-xs text-on-surface-variant font-label-md text-[11px]">NEWEST</button>
+</div>
+</div>
+<!-- Comment 1 -->
+<div class="flex gap-md group">
+<div class="flex flex-col items-center">
+<img alt="Commenter" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCguuN49VGAPxFlYlIRSdvUYmX8DGi4st5vksb8jU5JforE05NWdzB7WIXWOd4juf5RA1Rk41PJsgZIch2pqpRUDlukygj76LvqnvAD-hcGrOGZyXznzQHd6XYnPrC9J-YEZpXNgYgCJPdaxNTXwrgHBWVU-zWJV8uH_vGo-DoT71PR1PFotvgSt7wX8Dl5iWIqRgjqbcvR10vyRe4EnqIbk9ilUALiKqXvo3FLV1ilh1_Z0Es04haDQ379tJj8BUTUWIs0zw5rPg"/>
+<div class="kinetic-line flex-1 mt-sm"></div>
+</div>
+<div class="flex-1">
+<div class="glass-card rounded-xl p-md">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-md text-label-md text-primary-container">Sarah Chen</span>
+<span class="text-[11px] text-on-surface-variant opacity-50">2 hours ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Great write-up! One thing to note: Server Actions can sometimes lead to race conditions if the user submits multiple forms rapidly. How are you handling optimistic UI updates on the client side during the pending state?</p>
+<div class="mt-sm flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary text-[12px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> 18
+                </button>
+<button class="text-on-surface-variant hover:text-primary text-[12px] font-label-md">Reply</button>
+</div>
+</div>
+<!-- Nested Reply -->
+<div class="mt-md ml-lg flex gap-md">
+<div class="flex flex-col items-center">
+<img alt="Author" class="w-8 h-8 rounded-full border border-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNjKvZOoA2FR8kibPnKTWrB-Nd7A2GSfkyJVFEWIgr72hj_tVwHF59nFDmKpJWhToP86ZBXwA9kI9ixGOEIB5OzT6jlfUEkj2lAoPpB2xZsziqyq-D3I5cnj-z_lzXssfZOdviQct4FHXyXhjg5kEiPYrNrxD5TtBA1x00raaTAcCTTrktk2i6jrADUgfNnqyaDLID2VWwgQL-rWmNegHcpiQxcjaPGLja1LYib_IpSYMBa6Ib683SLgQev374Qv-MQDkbGUmf0w"/>
+<div class="kinetic-line flex-1 mt-sm opacity-30"></div>
+</div>
+<div class="flex-1">
+<div class="glass-card rounded-xl p-md border-primary/10">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-md text-label-md text-on-surface">Alex Rivera</span>
+<span class="bg-primary/20 text-primary-container text-[9px] px-xs rounded">AUTHOR</span>
+<span class="text-[11px] text-on-surface-variant opacity-50">1 hour ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We're using the <code class="text-primary-container text-[12px]">useOptimistic</code> hook provided by React. It works beautifully for simple state toggles while the action is in flight!</p>
+<div class="mt-sm flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary text-[12px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> 4
+                    </button>
+<button class="text-on-surface-variant hover:text-primary text-[12px] font-label-md">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex gap-md group">
+<div class="flex flex-col items-center">
+<img alt="Commenter" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwLI88oCnGJOijO1uuV7RuRJOlgWMv8tOuFBxlaLiNSHMgckwa8Fb4WipTKFd85uPDaJuPnt_vI7LOkK-r3Sh0xIYuauD1wEcPkw7W4PY-thUoESiy2IjaWw10ukXloA3Vdl8guraVeYDdmkAIzMe13msFaymazwfNCR5HaAjZ-PrSTYw5oBY3XnODTRn59A7mU8rLPGRj9vDroyYgLlNCBIrbh1IXBVHhVDOE4qiGTkeDPgBTGWWluuGBLVQy2x9ic0HD5J92CQ"/>
+<div class="kinetic-line flex-1 mt-sm opacity-0"></div>
+</div>
+<div class="flex-1">
+<div class="glass-card rounded-xl p-md">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-md text-label-md text-on-surface">Mark J.</span>
+<span class="bg-secondary-container/20 text-secondary text-[10px] px-xs rounded border border-secondary/30 uppercase font-bold">Contributor</span>
+<span class="text-[11px] text-on-surface-variant opacity-50">45 mins ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">I'm still struggling with the transition from React Query. The automatic revalidation is nice, but I miss the granular control over stale times. Anyone else feeling this?</p>
+<div class="mt-sm flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary text-[12px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> 9
+                </button>
+<button class="text-on-surface-variant hover:text-primary text-[12px] font-label-md">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Persistent Reply Bar -->
+<div class="sticky bottom-md z-40">
+<div class="glass-card rounded-full p-xs pr-sm flex items-center gap-sm border-primary/20 shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+<img alt="Me" class="w-8 h-8 rounded-full ml-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9b_pBc6BPO98VcTeJMxoXLCu5cHnDw7mX7dn1X68tQR-6b0RFsV-ou8kFhiv9gSHDPDke5bmgysBBnU16a_r0G514k4WgyXUMij-h5lD7diOGmeRS6JlQ1vQMyyThdjxLIJpFSP8-cksduz6q4O0carCzaRFWlLZeldFlAEoxMIlX-FqnipohCe9ekN8UEo8Z7LTw2qXEUBZ6YRKecH7nLe2pt33AHyU9g9_WEYi0p1vj4LuD2YJmx9Lwf2BijcHJeua0am2Wdg"/>
+<input class="flex-1 bg-transparent border-none text-body-sm focus:ring-0 placeholder:text-on-surface-variant/40" placeholder="Add your contribution..." type="text"/>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-container p-xs">attach_file</button>
+<button class="bg-primary-container text-on-primary-container rounded-full px-lg py-sm font-label-md text-label-md hover:brightness-110 active:scale-95 transition-all">
+            Reply
+          </button>
+</div>
+</div>
+</section>
+<!-- Sidebar Widgets -->
+<aside class="w-full lg:w-80 flex flex-col gap-lg">
+<!-- Author Bio Card -->
+<div class="glass-card rounded-xl p-lg">
+<h5 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter mb-md opacity-60">About the Author</h5>
+<div class="flex items-center gap-md mb-md">
+<img alt="Author Large" class="w-16 h-16 rounded-full border-2 border-primary shadow-[0_0_15px_rgba(0,240,255,0.2)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe_FHyc4PZOXXpBa9V0cW5iTir-Vl4yCU9naFq2PagGV4tu9_GzuzDwfBOp7_MPJGZGWMzpF7cGwfacvEHddxxp9TRcBEoSMsZSNzsY-48_xWUR3tNp0NIg5IUTBkFwZB01OwzYU1Q2FV1xaxjSSF3lPaJFC5-uhsOIpD4yjm2TWDzJnbXmcNwPgQUnB5vdfo21z5b99cSI351v4ui9dPAMOTouNnqKmZzLzwWU_LW3UN9LI9g1-FBvlU8UI03MA5xrP-nJt3M7Q"/>
+<div>
+<p class="font-headline-sm text-[18px] text-primary">Alex Rivera</p>
+<p class="text-body-sm text-on-surface-variant">Senior Eng @ TechFlow</p>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed mb-md">Passionate about Next.js, Rust, and building accessible high-performance web applications. Mentoring 12+ devs.</p>
+<div class="flex gap-sm">
+<button class="flex-1 bg-surface-container-highest py-xs rounded font-label-md text-label-md hover:text-primary-container transition-colors">Follow</button>
+<button class="flex-1 border border-white/10 py-xs rounded font-label-md text-label-md hover:bg-white/5 transition-colors">Profile</button>
+</div>
+</div>
+<!-- Related Discussions -->
+<div class="glass-card rounded-xl p-lg">
+<h5 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter mb-md opacity-60">Related Discussions</h5>
+<div class="space-y-lg">
+<a class="block group" href="#">
+<p class="text-body-sm font-label-md text-on-surface group-hover:text-primary-container transition-colors line-clamp-2">Is partial prerendering the future of dynamic data?</p>
+<span class="text-[11px] text-on-surface-variant opacity-50">12 Comments • 2 days ago</span>
+</a>
+<a class="block group" href="#">
+<p class="text-body-sm font-label-md text-on-surface group-hover:text-primary-container transition-colors line-clamp-2">Caching strategies for server-side generated charts</p>
+<span class="text-[11px] text-on-surface-variant opacity-50">45 Comments • 1 week ago</span>
+</a>
+<a class="block group" href="#">
+<p class="text-body-sm font-label-md text-on-surface group-hover:text-primary-container transition-colors line-clamp-2">Server Actions vs API Routes: The Ultimate Showdown</p>
+<span class="text-[11px] text-on-surface-variant opacity-50">89 Comments • 3 days ago</span>
+</a>
+</div>
+</div>
+<!-- Active Mentors Widget -->
+<div class="glass-card rounded-xl p-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/10 blur-3xl -z-10 rounded-full"></div>
+<h5 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter mb-md opacity-60">Active Mentors</h5>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<img alt="Mentor" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNG0516Banzvu1LYEl9zCwaZdl3jabhyMMEEkg53kU03tYJiLiD87vtxapec2j0TWCx7wvbpqTaLyClaIq8v60WoEd-fk5FU95GiuCThlgZjXFv18dR-U-bL_FNbAdPN-bZ8udAj8u2GIqFiFEXi7RvPzpXkn8oxafhyeI5y9YuqAxTdwpsxxUoqiiz0-X9i_ulbr3P6WD4t4908aNPpZ203UhhFCMDo84Mj0CCcZu92y0FQDKmFHkMSzeB15hvimxFCNBcHdPmA"/>
+<div class="absolute bottom-0 right-0 w-2 h-2 bg-primary-container border border-background rounded-full"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Dr. Syntax</span>
+</div>
+<span class="text-[10px] bg-primary/10 text-primary-container px-xs rounded">Available</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<img alt="Mentor" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzA8pNaePP8pxl6zqCxiE7wQnww3nj5FIHc5S_gay8s8MO9aT01G8yCP5zGKRRuXd5t7cbjLJQhRmfG7RrEVSBG7Zu_Z63LlkFk3xJXZ5sFegCJd4gpS6Ks9Jpx7n3V3XViegsuAEleo3CGg2BuOs40EwC6OUuygTmSh8CSMw--oQFaCXnpoiIGm4rPxoanefxBghRrt4DVcx8TtDVJwTbFAjzDX0-BWfhiFURFfYGqfaS42sgxTh04Nozi0uYvWrslie1HuNfNQ"/>
+<div class="absolute bottom-0 right-0 w-2 h-2 bg-primary-container border border-background rounded-full"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Cloud Architect</span>
+</div>
+<span class="text-[10px] bg-primary/10 text-primary-container px-xs rounded">Available</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="relative opacity-50">
+<img alt="Mentor" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoxyHPN0RYDrRWPO2VIybTNFJJhkBOAVSvgXLEQsHIheN9o_-yq8O_ChcH0Iiz9i1vBZKjgy0ux8U6-663670E3uQBs5goAF1K491XL0exNFMrLLzEnyiEFksPz112wYqYwdglgjIbjlUKvM8ylI6RWILFmMvO5M1VJZbAzfQYwNcwILPxiOW2WuNGiiKfZt5dTpGdGPM-GCOpByiW19pv4358dIQzyo5TVkECiQQesvYcHnTYiEeI8RLlItBo-LzaneOuSHt5Sw"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface opacity-50">Bug Hunter</span>
+</div>
+<span class="text-[10px] text-on-surface-variant opacity-50 italic">Busy</span>
+</div>
+</div>
+<button class="w-full mt-lg text-primary text-[12px] font-label-md flex items-center justify-center gap-xs hover:gap-md transition-all">
+          View all mentors <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</aside>
+</main>
+<script>
+    // Lightweight interaction for the kinetic grid feel
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        
+        // Dynamic border highlight (subtle)
+        card.style.borderColor = `rgba(0, 240, 255, 0.15)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.borderColor = `rgba(255, 255, 255, 0.1)`;
+      });
+    });
+
+    // Pulse effect for unread dots
+    const dots = document.querySelectorAll('.bg-primary-container');
+    setInterval(() => {
+      dots.forEach(dot => {
+        dot.style.boxShadow = '0 0 15px rgba(0, 240, 255, 0.4)';
+        setTimeout(() => {
+          dot.style.boxShadow = 'none';
+        }, 500);
+      });
+    }, 3000);
+  </script>
+</body></html>

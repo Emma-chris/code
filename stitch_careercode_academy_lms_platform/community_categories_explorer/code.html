@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "primary-container": "#00f0ff",
+                        "inverse-on-surface": "#313032",
+                        "tertiary-container": "#ffccd6",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#7df4ff",
+                        "outline-variant": "#3b494b",
+                        "tertiary-fixed-dim": "#ffb1c3",
+                        "on-tertiary-fixed-variant": "#8f0041",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffd9e0",
+                        "on-tertiary-container": "#bb0058",
+                        "on-primary": "#00363a",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "surface-bright": "#39393b",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-tertiary-fixed": "#3f0019",
+                        "on-surface": "#e5e1e4",
+                        "outline": "#849495",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary-container": "#ddcdff",
+                        "secondary-container": "#7000ff",
+                        "secondary-fixed": "#e9ddff",
+                        "surface-variant": "#353437",
+                        "secondary": "#d1bcff",
+                        "on-tertiary": "#66002c",
+                        "surface-container-high": "#2a2a2c",
+                        "on-surface-variant": "#b9cacb",
+                        "on-secondary": "#3c0090",
+                        "inverse-primary": "#006970",
+                        "tertiary": "#fff3f4",
+                        "surface-container-highest": "#353437",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-background": "#e5e1e4",
+                        "surface-container": "#201f21",
+                        "primary": "#dbfcff",
+                        "surface-dim": "#131315",
+                        "on-secondary-fixed": "#23005b",
+                        "background": "#131315",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#002022",
+                        "surface-tint": "#00dbe9",
+                        "surface-container-low": "#1c1b1d",
+                        "on-primary-container": "#006970"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width-content": "800px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "code-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0c;
+            color: #e5e1e4;
+            font-family: 'Geist', sans-serif;
+        }
+        .kinetic-line {
+            background: linear-gradient(to bottom, #00f0ff, transparent);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #00f0ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            transform: translateY(-4px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .badge-glow-cyan {
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-margin-desktop py-md w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+<div class="flex items-center gap-lg">
+<span class="font-headline-md text-primary tracking-tighter font-bold">CareerCode Academy</span>
+<nav class="hidden md:flex gap-lg">
+<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Discussions</a>
+<a class="font-body-md text-primary border-b-2 border-primary pb-1" href="#">Categories</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors duration-200" href="#">Showcase</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-md py-xs border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface w-48" placeholder="Search communities..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">forum</button>
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH-jVyQIQDpmOK_VgiJktIPVSywr9hRP1XQGI4RyLvCNHaQ28Dy5hIDd88AoIQ2GrPzkJuD4O4CIuUaVoLxwCFlu244l2kddadrNtrdXEFPx14MrK3GbZw9uLBV7hf5PjWiH8Bup6Cqm38BeDMFyPeLi1Yb_mLLi6t_HXxxdguPm2kiTXjCLfTt2TRpg8zjI74nekbLUOYRvdfV4X_uEEQHPtjm4lpAphaD-oXLmGLiE3qZjoOt9XZWOV2qSKGzHpoualGylzPVg"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 sticky left-0 top-0 py-lg border-r border-outline-variant/20 bg-surface-container-low/40 backdrop-blur-lg">
+<div class="px-md mb-xl">
+<h1 class="font-headline-sm text-primary font-black">CareerCode</h1>
+<p class="font-label-md text-on-surface-variant">Developer Forum</p>
+</div>
+<div class="flex flex-col gap-xs flex-grow">
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Trending</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">My Posts</span>
+</a>
+<a class="bg-primary/10 text-primary border-r-2 border-primary flex items-center gap-md p-md" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md">Code Showcase</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Mentor Corner</span>
+</a>
+</div>
+<div class="px-md mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container py-sm rounded-full font-label-md shadow-lg shadow-primary-container/20 hover:scale-105 active:scale-95 transition-transform">
+                    Pro Upgrade
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-xl">
+<div class="max-width-content mx-auto">
+<!-- Hero Header -->
+<section class="mb-xl">
+<div class="flex items-center gap-sm mb-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_rgba(0,240,255,0.8)]"></span>
+<span class="font-code-md text-primary tracking-widest uppercase">Community Hub</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Explore Categories</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Deep dive into specialized architectural patterns, cutting-edge machine learning research, and career acceleration strategies with world-class engineers.
+                    </p>
+</section>
+<!-- Categories Grid (Bento Style Variation) -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-gutter">
+<!-- Frontend Architecture -->
+<div class="md:col-span-4 glass-card p-lg rounded-xl relative overflow-hidden group cursor-pointer">
+<div class="absolute top-0 left-0 w-1 h-full kinetic-line"></div>
+<div class="flex justify-between items-start mb-xl">
+<div class="p-md bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="layers">layers</span>
+</div>
+<span class="font-code-md text-primary-container text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">groups</span> 12.4k Members
+                            </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-sm group-hover:text-primary transition-colors">Frontend Architecture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                            Master complex state management, micro-frontends, and performance optimization at scale. Discussing Next.js, React, and WASM.
+                        </p>
+<div class="flex flex-wrap gap-sm">
+<span class="font-code-md text-xs px-md py-xs bg-surface-container rounded border border-white/10">#system_design</span>
+<span class="font-code-md text-xs px-md py-xs bg-surface-container rounded border border-white/10">#rendering</span>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[160px]" data-icon="javascript">javascript</span>
+</div>
+</div>
+<!-- AI & ML -->
+<div class="md:col-span-2 glass-card p-lg rounded-xl flex flex-col cursor-pointer">
+<div class="mb-lg">
+<div class="p-md bg-secondary-container/20 rounded-lg inline-block">
+<span class="material-symbols-outlined text-secondary text-[32px]" data-icon="psychology">psychology</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-sm">AI &amp; ML</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xl flex-grow">
+                            Neural networks, LLM integration, and ethical AI development for modern products.
+                        </p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-code-md text-secondary text-label-md">8.1k Active</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Backend Systems -->
+<div class="md:col-span-3 glass-card p-lg rounded-xl relative group cursor-pointer">
+<div class="flex items-center gap-md mb-lg">
+<div class="p-md bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary-container text-[32px]" data-icon="dns">dns</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-white">Backend Systems</h3>
+<span class="font-code-md text-primary text-xs">9.8k Members</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                            Distributed systems, Kubernetes orchestration, and database scaling strategies for high-traffic applications.
+                        </p>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container shadow-[0_0_10px_rgba(0,240,255,0.5)]" style="width: 75%"></div>
+</div>
+<p class="font-label-md text-on-surface-variant mt-sm">75% Growth this month</p>
+</div>
+<!-- Career Growth -->
+<div class="md:col-span-3 glass-card p-lg rounded-xl group cursor-pointer">
+<div class="flex justify-between items-start mb-lg">
+<div class="p-md bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-[32px]" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex -space-x-2">
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCru73VShcqB_WnoAw66Iyxjs4Epr7_YGvV-_H9fI5RGyrv1P8MjmQbb2OD3e7X84XLWPtrvFxSDLHsPasVeHn78aA5nsOaFlzGNlIP7jZWdXRU71rXbmjDisXjcovyNqrMxRFq5BopWpfRMPegLOpWBbMKTPRO_XmaVp5hHkkH4NKz4EcpucZbj0VyyXaa8KFmVPKBJR5sP_8kQ5bkZFS9hnVi1scrdU68F3J-DYoiBeU5Eh72buyMj9QoBF5kOqdsuKmKDOBLqA"/>
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPYrNv0SJi6xFxITDp_mFWiiywuvIg45z_PHiSAFG7Zu2Lg5_WCcrLU-SD6Ywpx--c_9QZc3l7CeiFKIYwhhIZR4X5r1RGHrmo59wbGn0_hoM-xojBT0DhG_CVjh1Ujewwfnkth76SfW-yVTk0KrL1JkPAzOd8uVBqkQKZyIVoMqnu2VPniTWkvYHuBEVQfj1Fw84t4s2-7Mocf9yAR66P1e9F7krHJtmf97woIr3jVYU13NCa3DIx7tSNPcNW5LdrfRcErSATFw"/>
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEob1xHG2J2-iOZ5QvViNSodk0NQl0U2kXjKK9KcI3xGp3G0s6BPKAwT09JyGhpflO3ht6hlgKfVQABfGp360eq1D9GaxailZnrLyh48ajcCvpTpdIACwB2Lxhawnzp9oJWG57P4QElYPB81Abj_iDhmhCGFE3kXstS6ik6-7rL4FiQnfvuRmwkuDcyh1kCt8JNkZjGPlFtgF4xeje617ZhLrENd_6yWfFYWV0KxDIlWH3ynm_Kf21vs8-3k4Sxh_IoL_GjyEQbQ"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-variant flex items-center justify-center text-[10px] font-bold">+5k</div>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-sm">Career Growth</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Resume reviews, interview prep for FAANG+, and transition strategies from junior to staff engineer roles.
+                        </p>
+</div>
+<!-- Showcase -->
+<div class="md:col-span-6 glass-card p-lg rounded-xl group cursor-pointer flex flex-col md:flex-row items-center gap-xl border-dashed border-2 border-primary/20">
+<div class="flex-grow">
+<div class="flex items-center gap-md mb-md">
+<span class="font-label-md px-md py-xs bg-primary text-on-primary rounded-full uppercase tracking-tighter">New Submissions</span>
+<span class="font-code-md text-primary animate-pulse">Live Now</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-sm">Code Showcase</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                The digital gallery of CareerCode. Present your side projects, open-source contributions, and get peer reviews from industry veterans.
+                            </p>
+</div>
+<div class="w-full md:w-64 h-40 rounded-lg overflow-hidden border border-white/10 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A cinematic close-up of a high-tech developer workstation in a dark room. Lines of glowing neon cyan code are reflected on a sleek monitor. The atmosphere is professional and futuristic, with subtle bokeh of blue and purple lighting in the background, emphasizing a high-performance programming environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0XVpwg2nxi5oIJB19IT5NRioTHcoCogMC6vSdxVOFQ2Dqfh_MLAYdji85309aSi5nwiAse-HauXvwPoPl8YaUjP3P_V869yQxbt7EIuLF-2MgrMz50JuPcrF8UyS_ScMtVjqw5ZnygAXp1-4DxDutMOMhTC8JRyERGfQhlb9UiOP4hTNwLQk1cidWeqa84wY4BdNPNihVwnnTFR0uD25UfysV55Ewh8l5qHShVE2Kn3AE-Dx1BTOrMyNRwqVu-8XrpExJ9vtuQA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-md">
+<span class="font-label-md text-white">42 Active Projects</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Footer Actions -->
+<div class="mt-xl flex justify-between items-center py-lg border-t border-white/5">
+<p class="font-label-md text-on-surface-variant">Showing 5 of 24 Specialized Domains</p>
+<div class="flex gap-md">
+<button class="px-lg py-md font-label-md text-primary border border-primary/30 rounded-full hover:bg-primary/5 transition-all">Load More Communities</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- FAB (Floating Action Button) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container shadow-2xl shadow-primary-container/40 hover:scale-110 active:scale-95 transition-all group z-[60]">
+<span class="material-symbols-outlined text-[32px] group-hover:rotate-90 transition-transform">add</span>
+</button>
+<script>
+        // Micro-interactions for hover effects
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding JS-driven particles or sound effects
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(22, 22, 24, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .code-glow {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.3);
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e0f",
+                        "surface": "#131314",
+                        "surface-tint": "#00dbe9",
+                        "on-secondary-container": "#c4abff",
+                        "background": "#131314",
+                        "surface-bright": "#3a393a",
+                        "inverse-primary": "#006970",
+                        "on-secondary": "#3c0091",
+                        "neon-cyan": "#00F0FF",
+                        "primary-fixed-dim": "#00dbe9",
+                        "outline": "#849495",
+                        "secondary-container": "#571bc1",
+                        "on-error": "#690005",
+                        "deep-charcoal": "#0A0A0B",
+                        "on-background": "#e5e2e3",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004f54",
+                        "tertiary-fixed-dim": "#c3d000",
+                        "surface-variant": "#353436",
+                        "inverse-surface": "#e5e2e3",
+                        "on-primary": "#00363a",
+                        "inverse-on-surface": "#313031",
+                        "tertiary-fixed": "#dfed1a",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "surface-container-low": "#1c1b1c",
+                        "secondary": "#d0bcff",
+                        "tertiary": "#f5ff76",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-container": "#00f0ff",
+                        "outline-variant": "#3b494b",
+                        "surface-container": "#201f20",
+                        "on-primary-container": "#006970",
+                        "on-surface-variant": "#b9cacb",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#2f3300",
+                        "data-yellow": "#E4F222",
+                        "tertiary-container": "#d6e403",
+                        "electric-purple": "#8B5CF6",
+                        "primary-fixed": "#7df4ff",
+                        "error-container": "#93000a",
+                        "border-glass": "rgba(255, 255, 255, 0.08)",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-high": "#2a2a2b",
+                        "on-surface": "#e5e2e3",
+                        "on-tertiary-container": "#5d6400",
+                        "on-tertiary-fixed": "#1b1d00",
+                        "on-primary-fixed": "#002022",
+                        "surface-elevated": "#161618",
+                        "primary": "#dbfcff",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-highest": "#353436",
+                        "surface-dim": "#131314",
+                        "on-tertiary-fixed-variant": "#454a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "max-width": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md grid-bg min-h-screen selection:bg-neon-cyan/30">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-dim/70 backdrop-blur-xl border-b border-border-glass fixed top-0 w-full z-50">
+<div class="flex items-center justify-between px-margin-desktop h-16 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-neon-cyan rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-background font-bold" data-icon="terminal">terminal</span>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface tracking-tighter">CareerCode</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface font-medium border-b-2 border-neon-cyan pb-1 font-body-md text-body-md" href="#">Workspace</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Curriculum</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Mentors</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 glass-panel rounded-full text-body-sm">
+<span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+<span class="text-on-surface-variant">Codey AI: Online</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-neon-cyan transition-colors" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-neon-cyan transition-colors" data-icon="notifications">notifications</button>
+<button class="bg-neon-cyan text-deep-charcoal px-4 py-1.5 rounded font-bold text-body-sm transition-all hover:scale-105 active:scale-95">Go Pro</button>
+</div>
+</div>
+</header>
+<div class="pt-16 flex h-screen overflow-hidden">
+<!-- Left Sidebar (Chat History) -->
+<aside class="w-64 bg-deep-charcoal border-r border-border-glass hidden lg:flex flex-col py-6 px-4 gap-2">
+<div class="flex items-center justify-between mb-4 px-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Chat History</span>
+<button class="material-symbols-outlined text-neon-cyan" data-icon="add_circle">add_circle</button>
+</div>
+<div class="flex flex-col gap-1 overflow-y-auto pr-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-high text-neon-cyan border-l-2 border-neon-cyan transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span class="text-body-sm truncate">Auth Logic Fix</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+<span class="text-body-sm truncate">React Context API</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+<span class="text-body-sm truncate">Supabase Integration</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="history">history</span>
+<span class="text-body-sm truncate">Tailwind Config...</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-border-glass flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps uppercase">Support</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors rounded">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps uppercase">Settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Pane: AI Chat -->
+<div class="w-full md:w-[450px] lg:w-[500px] flex flex-col border-r border-border-glass bg-surface/40">
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- User Message -->
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-border-glass">
+<img alt="User" class="w-full h-full object-cover" data-alt="A high-quality professional headshot of a modern software engineer wearing a dark hoodie, set against a blurred background of a dimly lit, high-tech coding workspace with neon blue ambient lighting. The style is sleek and focused, conveying technical expertise and modern professional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOvRr5b650RPxtUsmHECcqs_Z-cLVx6-QY7mxEzAsgqsUyzy3pE0C8hNb2SP_nbayquOzB-s43Wq_48XNy7lj-DeoTW-heKUHEIcAYdekX5217zJPjmxFp19E7T5Orx6VZhHolxYPX4Ox0kRWgu230vg-WEDqnpyq0QQUsvu_HBrTTPB3yGDxZn4sUdJhu78bDhSBk6kCZuKKYq32DYyHzI8kJSgJmr5MpbcNkfBGwIcSzanwCCKrq1xCVGfP1By0ImA9IjbaHiQ"/>
+</div>
+<div class="space-y-2 max-w-[85%]">
+<p class="text-on-surface-variant text-body-sm leading-relaxed glass-panel p-4 rounded-xl rounded-tl-none">
+                                Hey Codey, I'm trying to implement a responsive navigation bar in React using Tailwind CSS. It should have a mobile menu toggle and stay fixed on top. Can you help me with the structure?
+                            </p>
+</div>
+</div>
+<!-- Codey AI Message -->
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded-full bg-neon-cyan/20 flex items-center justify-center shrink-0 border border-neon-cyan/30">
+<span class="material-symbols-outlined text-neon-cyan text-[20px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="space-y-4 max-w-[90%]">
+<div class="text-on-surface text-body-sm leading-relaxed glass-panel p-4 rounded-xl rounded-tl-none border-l-2 border-neon-cyan">
+<p class="mb-3">Absolutely! Implementing a responsive Navbar in React requires a state-driven approach for the mobile drawer. I've drafted a clean implementation using <code class="bg-neon-cyan/10 text-neon-cyan px-1 rounded">useState</code> and standard Tailwind utility classes.</p>
+<p>Key features added:</p>
+<ul class="list-disc list-inside text-on-surface-variant mt-2 space-y-1">
+<li>Backdrop blur effect for glassmorphism</li>
+<li>Smooth transition for the mobile menu</li>
+<li>Z-index management for overlaying content</li>
+</ul>
+</div>
+<!-- Code Block -->
+<div class="rounded-xl overflow-hidden bg-deep-charcoal border border-border-glass shadow-2xl">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-high/50 border-b border-border-glass">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-red-500/50"></span>
+<span class="w-3 h-3 rounded-full bg-yellow-500/50"></span>
+<span class="w-3 h-3 rounded-full bg-green-500/50"></span>
+<span class="text-xs text-on-surface-variant font-code-md ml-2">Navbar.tsx</span>
+</div>
+<button class="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-neon-cyan hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="content_copy">content_copy</span>
+                                        Copy
+                                    </button>
+</div>
+<div class="p-4 font-code-md text-code-md overflow-x-auto">
+<pre class="text-on-surface"><span class="text-electric-purple">import</span> { useState } <span class="text-electric-purple">from</span> <span class="text-data-yellow">'react'</span>;
+
+<span class="text-electric-purple">const</span> Navbar = () =&gt; {
+  <span class="text-electric-purple">const</span> [isOpen, setIsOpen] = useState(<span class="text-neon-cyan">false</span>);
+
+  <span class="text-electric-purple">return</span> (
+    &lt;<span class="text-neon-cyan">nav</span> className=<span class="text-data-yellow">"fixed w-full z-50 backdrop-blur-lg"</span>&gt;
+      <span class="text-on-surface-variant">// Component Logic...</span>
+    &lt;/<span class="text-neon-cyan">nav</span>&gt;
+  );
+};</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-surface-dim/50 backdrop-blur-md border-t border-border-glass">
+<div class="relative flex items-end gap-2 glass-panel p-2 rounded-xl focus-within:border-neon-cyan focus-within:shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-neon-cyan transition-colors" data-icon="attach_file">attach_file</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/50 py-2 resize-none h-12 max-h-48 text-body-sm font-body-md" placeholder="Message Codey..."></textarea>
+<button class="bg-neon-cyan text-deep-charcoal p-2 rounded-lg transition-transform active:scale-90 hover:shadow-[0_0_10px_rgba(0,240,255,0.5)]">
+<span class="material-symbols-outlined font-bold" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+<p class="text-[10px] text-center mt-3 text-on-surface-variant uppercase tracking-widest opacity-50">
+                        Codey can make mistakes. Verify technical outputs.
+                    </p>
+</div>
+</div>
+<!-- Right Pane: Code Editor & Preview -->
+<div class="hidden md:flex flex-1 flex-col bg-deep-charcoal">
+<!-- Editor Tabs -->
+<div class="flex items-center bg-surface-container-lowest border-b border-border-glass h-12">
+<div class="flex items-center gap-2 px-4 py-3 bg-surface border-r border-border-glass border-t-2 border-neon-cyan text-neon-cyan">
+<span class="material-symbols-outlined text-[16px]" data-icon="react">javascript</span>
+<span class="text-xs font-code-md">Navbar.tsx</span>
+<span class="material-symbols-outlined text-[14px] hover:text-white cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-3 hover:bg-surface-container-low text-on-surface-variant transition-colors border-r border-border-glass">
+<span class="material-symbols-outlined text-[16px]" data-icon="css">css</span>
+<span class="text-xs font-code-md">index.css</span>
+</div>
+<div class="ml-auto flex items-center gap-4 px-4">
+<button class="flex items-center gap-1.5 px-3 py-1 rounded bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20 text-xs font-bold transition-all hover:bg-neon-cyan hover:text-background">
+<span class="material-symbols-outlined text-[16px]" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+                            Run
+                        </button>
+</div>
+</div>
+<!-- Editor Workspace -->
+<div class="flex-1 flex flex-col relative overflow-hidden">
+<!-- Editor Gutter -->
+<div class="absolute left-0 top-0 bottom-0 w-12 bg-surface-container-lowest/50 border-r border-border-glass flex flex-col items-center py-4 text-[10px] text-on-surface-variant font-code-md select-none gap-2">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+<span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+</div>
+<!-- Editor Content -->
+<div class="flex-1 pl-16 p-4 overflow-auto">
+<pre class="font-code-md text-sm leading-relaxed whitespace-pre"><span class="text-electric-purple">import</span> React, { useState } <span class="text-electric-purple">from</span> <span class="text-data-yellow">'react'</span>;
+<span class="text-electric-purple">import</span> { Menu, X, Terminal } <span class="text-electric-purple">from</span> <span class="text-data-yellow">'lucide-react'</span>;
+
+<span class="text-on-surface-variant">// Codey's Optimized Navigation Component</span>
+<span class="text-electric-purple">export default function</span> <span class="text-neon-cyan">Navbar</span>() {
+  <span class="text-electric-purple">const</span> [isOpen, setIsOpen] = useState(<span class="text-neon-cyan">false</span>);
+
+  <span class="text-electric-purple">return</span> (
+    &lt;<span class="text-neon-cyan">nav</span> className=<span class="text-data-yellow">"fixed top-0 left-0 w-full z-50 transition-all duration-300"</span>&gt;
+      &lt;<span class="text-neon-cyan">div</span> className=<span class="text-data-yellow">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"</span>&gt;
+        &lt;<span class="text-neon-cyan">div</span> className=<span class="text-data-yellow">"flex items-center justify-between h-16 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl mt-4 px-6 shadow-2xl"</span>&gt;
+          &lt;<span class="text-neon-cyan">div</span> className=<span class="text-data-yellow">"flex items-center"</span>&gt;
+            &lt;<span class="text-neon-cyan">Terminal</span> className=<span class="text-data-yellow">"h-6 w-6 text-[#00f0ff]"</span> /&gt;
+            &lt;<span class="text-neon-cyan">span</span> className=<span class="text-data-yellow">"ml-2 text-white font-bold tracking-tight"</span>&gt;CareerCode&lt;/<span class="text-neon-cyan">span</span>&gt;
+          &lt;/<span class="text-neon-cyan">div</span>&gt;
+          
+          &lt;<span class="text-on-surface-variant">{/* Desktop Menu */}</span>&gt;
+          &lt;<span class="text-neon-cyan">div</span> className=<span class="text-data-yellow">"hidden md:block"</span>&gt;
+            &lt;<span class="text-neon-cyan">div</span> className=<span class="text-data-yellow">"flex items-baseline space-x-8"</span>&gt;
+              &lt;<span class="text-neon-cyan">a</span> href=<span class="text-data-yellow">"#"</span> className=<span class="text-data-yellow">"text-gray-300 hover:text-[#00f0ff] transition-colors"</span>&gt;Curriculum&lt;/<span class="text-neon-cyan">a</span>&gt;
+              &lt;<span class="text-neon-cyan">a</span> href=<span class="text-data-yellow">"#"</span> className=<span class="text-data-yellow">"text-gray-300 hover:text-[#00f0ff] transition-colors"</span>&gt;Projects&lt;/<span class="text-neon-cyan">a</span>&gt;
+              &lt;<span class="text-neon-cyan">a</span> href=<span class="text-data-yellow">"#"</span> className=<span class="text-data-yellow">"text-gray-300 hover:text-[#00f0ff] transition-colors"</span>&gt;Mentors&lt;/<span class="text-neon-cyan">a</span>&gt;
+            &lt;/<span class="text-neon-cyan">div</span>&gt;
+          &lt;/<span class="text-neon-cyan">div</span>&gt;
+        &lt;/<span class="text-neon-cyan">div</span>&gt;
+      &lt;/<span class="text-neon-cyan">div</span>&gt;
+    &lt;/<span class="text-neon-cyan">nav</span>&gt;
+  );
+}</pre>
+</div>
+<!-- Floating Preview -->
+<div class="absolute bottom-6 right-6 w-[320px] aspect-video glass-panel rounded-xl overflow-hidden shadow-2xl border-neon-cyan/20 group">
+<div class="bg-surface-container-high px-3 py-1.5 flex items-center justify-between border-b border-border-glass">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">Live Preview</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span class="text-[10px] text-green-500 font-bold">LIVE</span>
+</div>
+</div>
+<div class="w-full h-full bg-black flex items-center justify-center p-4">
+<div class="w-full space-y-2 opacity-50 group-hover:opacity-100 transition-opacity">
+<div class="h-6 w-full bg-white/10 rounded-lg flex items-center px-2">
+<div class="w-2 h-2 rounded-full bg-neon-cyan mr-2"></div>
+<div class="h-1 w-12 bg-white/20 rounded"></div>
+</div>
+<div class="h-16 w-full bg-white/5 rounded-lg border border-white/10 p-2 flex items-center justify-between">
+<div class="h-2 w-16 bg-neon-cyan/40 rounded"></div>
+<div class="flex gap-2">
+<div class="h-1.5 w-6 bg-white/20 rounded"></div>
+<div class="h-1.5 w-6 bg-white/20 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute inset-0 bg-neon-cyan/5 pointer-events-none group-hover:bg-transparent transition-colors"></div>
+</div>
+</div>
+<!-- Bottom Status Bar -->
+<div class="h-8 bg-surface-container-lowest border-t border-border-glass px-4 flex items-center justify-between text-[10px] font-code-md text-on-surface-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="fork_right">fork_right</span>
+<span>main*</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-error" data-icon="error">error</span>
+<span>0</span>
+<span class="material-symbols-outlined text-[14px] text-data-yellow ml-1" data-icon="warning">warning</span>
+<span>2</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span>UTF-8</span>
+<span class="text-neon-cyan font-bold">TypeScript JSX</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Background Decoration Glows -->
+<div class="fixed top-1/4 -right-20 w-96 h-96 bg-neon-cyan/10 blur-[120px] rounded-full -z-10 animate-pulse"></div>
+<div class="fixed bottom-1/4 -left-20 w-96 h-96 bg-electric-purple/10 blur-[120px] rounded-full -z-10"></div>
+<script>
+        // Simple Interaction logic
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Simulating the 'Send' click
+        const sendBtn = document.querySelector('button[class*="bg-neon-cyan"]');
+        sendBtn.addEventListener('click', () => {
+            if(textarea.value.trim()) {
+                console.log('Sending message:', textarea.value);
+                textarea.value = '';
+                textarea.style.height = '48px';
+            }
+        });
+    </script>
+</body></html>

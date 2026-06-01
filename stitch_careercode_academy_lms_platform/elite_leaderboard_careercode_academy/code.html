@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Leaderboard | KINETIC FORGE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.cdnfonts.com/css/geist" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary": "#3c0090",
+                "primary-container": "#00f0ff",
+                "on-tertiary-fixed": "#3f0019",
+                "on-surface-variant": "#b9cacb",
+                "inverse-surface": "#e5e1e4",
+                "primary-fixed": "#7df4ff",
+                "on-surface": "#e5e1e4",
+                "surface": "#131315",
+                "inverse-on-surface": "#313032",
+                "secondary": "#d1bcff",
+                "secondary-fixed-dim": "#d1bcff",
+                "on-tertiary-fixed-variant": "#8f0041",
+                "primary-fixed-dim": "#00dbe9",
+                "error-container": "#93000a",
+                "secondary-container": "#7000ff",
+                "on-primary-fixed-variant": "#004f54",
+                "on-primary": "#00363a",
+                "tertiary": "#fff3f4",
+                "on-error": "#690005",
+                "primary": "#dbfcff",
+                "outline-variant": "#3b494b",
+                "on-secondary-container": "#ddcdff",
+                "on-primary-container": "#006970",
+                "error": "#ffb4ab",
+                "on-secondary-fixed": "#23005b",
+                "background": "#131315",
+                "surface-dim": "#131315",
+                "on-primary-fixed": "#002022",
+                "on-secondary-fixed-variant": "#5700c9",
+                "surface-variant": "#353437",
+                "surface-container": "#201f21",
+                "on-error-container": "#ffdad6",
+                "surface-container-low": "#1c1b1d",
+                "inverse-primary": "#006970",
+                "tertiary-container": "#ffccd6",
+                "on-tertiary-container": "#bb0058",
+                "tertiary-fixed-dim": "#ffb1c3",
+                "surface-tint": "#00dbe9",
+                "surface-bright": "#39393b",
+                "surface-container-highest": "#353437",
+                "outline": "#849495",
+                "on-tertiary": "#66002c",
+                "on-background": "#e5e1e4",
+                "surface-container-lowest": "#0e0e10",
+                "tertiary-fixed": "#ffd9e0",
+                "surface-container-high": "#2a2a2c",
+                "secondary-fixed": "#e9ddff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "md": "16px",
+                "unit": "4px",
+                "margin-desktop": "64px",
+                "xs": "4px",
+                "max-width-content": "800px",
+                "lg": "24px",
+                "gutter": "20px",
+                "sm": "8px",
+                "xl": "40px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Geist"],
+                "body-sm": ["Geist"],
+                "headline-md": ["Geist"],
+                "display-lg": ["Geist"],
+                "body-md": ["Geist"],
+                "code-md": ["JetBrains Mono"],
+                "headline-lg-mobile": ["Geist"],
+                "label-md": ["Geist"],
+                "body-lg": ["Geist"]
+            },
+            "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                "code-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0c;
+            color: #e5e1e4;
+            font-family: 'Geist', sans-serif;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .kinetic-line {
+            background: linear-gradient(to bottom, #00f0ff, transparent);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .rank-1-glow {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.1)] h-16">
+<div class="flex items-center justify-between px-md h-full w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary-container">KINETIC FORGE</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 font-label-md text-label-md">DASHBOARD</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 font-label-md text-label-md">CURRICULUM</button>
+<button class="text-primary-container font-label-md text-label-md">LEADERBOARD</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 font-label-md text-label-md">COMMUNITY</button>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center bg-surface-container rounded-full px-sm py-1 border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-32" placeholder="Search talent..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer transition-transform active:scale-95" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer transition-transform active:scale-95" data-icon="verified_user">verified_user</span>
+<img alt="Verified Student Profile" class="w-8 h-8 rounded-full border border-primary-container p-[1px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa2g7YcVDnZlvE0CYGS37-sq4bytrjGRqIM20TcauKLn9GaobFAnhOh-h1t9nr51KUBCDZZVuXzo1-msr4Ifo4VyxfgZ2_5mCXBcEmkk2Mvzy2rEqjNd-ODRzjjq6-TUg6-AbnhNFHacr8DQtJsga980Gzi6gwe6R97uUi3CVdJUOKFm6IMauA4ygRdkFGRJXld-O1I0cI13cKj0EdW8RoONKR58XxtNCgaAhpi91Ic3faZeBPFVlP5WM4uDEvNKqH65oHS2GPvw"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full w-64 hidden lg:flex flex-col bg-surface dark:bg-surface border-r border-white/10 py-lg z-40 mt-16">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm p-sm rounded-xl bg-primary-container/5 border border-primary-container/10">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="terminal">terminal</span>
+</div>
+<div>
+<div class="text-label-md font-bold text-on-surface">Forge Academy</div>
+<div class="text-[10px] text-primary-container tracking-widest uppercase">Verified Student</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all duration-200 group active:translate-x-1" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all duration-200 group active:translate-x-1" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md">Verification</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary-container font-bold border-r-2 border-primary-container bg-primary-container/5 transition-all duration-200 group active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-md text-label-md">Leaderboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-white/5 transition-all duration-200 group active:translate-x-1" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md">Curriculum</span>
+</a>
+</nav>
+<div class="mt-auto px-md space-y-md">
+<button class="w-full bg-primary-container text-on-primary-container py-sm rounded-lg font-label-md text-label-md font-bold hover:brightness-110 transition-all flex items-center justify-center gap-sm active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Sprint
+            </button>
+<div class="pt-md border-t border-white/5">
+<a class="flex items-center gap-md py-xs text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md py-xs text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help_outline">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-32 px-md md:px-lg max-w-[1440px] mx-auto min-h-screen">
+<!-- Header Section -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-xs">Elite Talent <span class="text-primary-container">Leaderboard</span></h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+                    Real-time rankings of the world's most technically proficient developers based on algorithmic performance, code quality, and kinetic contribution.
+                </p>
+</div>
+<div class="flex items-center bg-surface-container-high rounded-lg p-1 border border-white/10">
+<button class="px-md py-1.5 rounded-md bg-primary-container text-on-primary-container font-label-md text-label-md shadow-[0_0_15px_rgba(0,240,255,0.3)]">GLOBAL</button>
+<button class="px-md py-1.5 rounded-md text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors">REGIONAL</button>
+</div>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-lg">
+<!-- Left Side: Leaderboard Feed -->
+<div class="xl:col-span-8 space-y-lg">
+<!-- Top 3 Showcase -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md items-end">
+<!-- Rank 2 -->
+<div class="glass-card p-lg rounded-xl text-center order-2 md:order-1 relative group hover:bg-white/[0.06] transition-all">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-surface-container-highest px-md py-1 rounded-full border border-white/10 text-label-md font-bold">#2</div>
+<img alt="Student" class="w-20 h-20 rounded-full mx-auto mb-md border-2 border-white/20" data-alt="A professional studio portrait of a male developer in his late 20s with short dark hair and a confident expression. He is wearing a minimalist black hoodie against a dark, tech-inspired background with subtle blue neon geometric patterns. The lighting is dramatic, high-contrast, emphasizing a professional yet modern technical aesthetic consistent with the Kinetic Forge brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHHe92vSpUMaYHXH70BtxmTw_93in-w3RoooVAQ3p2v2FKRfOluNqJ3NhOG8srdkJShS6led9p8Dpfih6WmT1kGwZdOXa09zg5qRjjwF9Ngb-sL4Uu17Fm4I2Rb83x0ULwggqPGQemc7gxcB72pt3SyjSmMzhAetEZlIYbawKiEDytCAA5ssNH3X6MQYcQ78MLd1wxsuvnqImzzG5_496x4DTIBi5aWELuUzawTS_JPF50IC6MZ977SqGwC942_eVcy4mfL4zfqA"/>
+<h3 class="font-headline-md text-headline-md text-on-surface">Alex Rivera</h3>
+<p class="text-primary-container font-code-md text-code-md mb-md">9,842 KS</p>
+<div class="flex justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="w-2 h-2 rounded-full bg-white/10"></span>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="glass-card p-xl rounded-xl text-center order-1 md:order-2 rank-1-glow relative transform md:scale-105 z-10 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/10 to-transparent pointer-events-none"></div>
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container px-lg py-1 rounded-full text-on-primary-container text-label-md font-extrabold shadow-lg">CHAMPION</div>
+<div class="relative w-32 h-32 mx-auto mb-lg">
+<img alt="Student" class="w-full h-full rounded-full border-4 border-primary-container p-1" data-alt="A focused female software engineer in her early 30s working in a high-tech environment. Her face is illuminated by the soft cyan glow of multiple monitors displaying complex code architectures. She has a look of intense concentration. The background is a dark obsidian workspace with hints of blurred kinetic lighting, perfectly matching the deep-space minimalist glassmorphism style of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6YY2v5fqvP6luY-iJ9vttygNA4rMNNdKUefQv0BnS6P6_lhX9Hv2tG4ySrHADko5BLMpD024YXe5CXRJOFnvNxihhhEPaTNgGCHQD9IdGciFZNJNTN-ADFqn3QPcio8zfPhy2mEDKIYSTBFPTrcLq82M3RNvj2Wxs5x_aKOlSd9mv43TiziTWszOY9KCJgbBpf3RYQ7O6VHi1RaglCGS0mMBfP5pKYCrs5_ALp3ZVitHlWSkwzNKMgNCtvNKzYaT9x4xrY68taQ"/>
+<img alt="Verified" class="absolute -bottom-2 -right-2 w-10 h-10 drop-shadow-[0_0_10px_rgba(0,240,255,0.8)]" src="https://lh3.googleusercontent.com/aida/ADBb0uidQLB6s4o9IvkhA8COaawJDbhQIqZEUP29D0vMc4OiseIHWQ5bRHZc63P8MLJnXz06i1nFczpZem8jQHDA4Vt7Ff8CPuIHJtODVdJWk7N7hBasA_BkerCegNVGaA0tufyDY2jrYs0T0vhRqy0X-dVJdkw3d5wv4VK3742CtkswHsiwHtp-vHVwyrtiiIdG2BKxo40uGwZksJKRPzP4oz1XGUZYTJKov-kHFk6sR-TAd0Bn7wSIMYrFoQ"/>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Sarah Jenkins</h2>
+<div class="flex items-center justify-center gap-sm mb-md">
+<span class="text-primary-container font-code-md text-[20px] font-bold">12,405 KS</span>
+<span class="material-symbols-outlined text-primary-container animate-pulse" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<div class="flex flex-wrap justify-center gap-sm">
+<span class="px-sm py-xs bg-primary-container/10 text-primary-container rounded border border-primary-container/20 text-[10px] font-bold tracking-widest">FULLSTACK</span>
+<span class="px-sm py-xs bg-primary-container/10 text-primary-container rounded border border-primary-container/20 text-[10px] font-bold tracking-widest">AI ARCHITECT</span>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="glass-card p-lg rounded-xl text-center order-3 md:order-3 relative group hover:bg-white/[0.06] transition-all">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-surface-container-highest px-md py-1 rounded-full border border-white/10 text-label-md font-bold">#3</div>
+<img alt="Student" class="w-20 h-20 rounded-full mx-auto mb-md border-2 border-white/20" data-alt="A portrait of a creative professional developer with a unique aesthetic, featuring subtle neon lighting on the side of her face. She has short, styled hair and wears silver-framed glasses reflecting a terminal screen. The mood is high-energy, futuristic, and professional, utilizing a dark palette with vibrant cyan and violet atmospheric glows in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFE51yVlxdzTrvdF7yIEnqeRcqKY2pX_3ILOx3cR2l2hQ5L4TIvMWsNlhqA3J6pn6xwFRvEQwvdu-mkLw0t7FIVAsetq71Q82UR-4qs4xIj83mvW3n5fSXTZeJmfW4K7iOTt55NweVAPF7WvlgE53VNE4bu_som-JE-41ByrB7v-EjRwvgkcfOixodqQLiAMNsTKay0jhL40hA9RW76nDgrVy6_Ia8KVRP48zopQNX9ZdVMfQfWyrvwM-oVSKQtNlXuHyIMydPlg"/>
+<h3 class="font-headline-md text-headline-md text-on-surface">Elena Chen</h3>
+<p class="text-primary-container font-code-md text-code-md mb-md">9,120 KS</p>
+<div class="flex justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="w-2 h-2 rounded-full bg-white/10"></span>
+<span class="w-2 h-2 rounded-full bg-white/10"></span>
+</div>
+</div>
+</section>
+<!-- Rankings Table -->
+<div class="glass-card rounded-xl overflow-hidden border border-white/5">
+<div class="overflow-x-auto no-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 border-b border-white/5">
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest">Rank</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest">Student</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest">Verified Skills</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest text-right">Kinetic Score</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest text-center">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-white/[0.02] transition-colors cursor-pointer">
+<td class="px-lg py-md font-code-md text-on-surface-variant">04</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="User" class="w-10 h-10 rounded-lg border border-white/10" data-alt="A portrait of a male tech professional in a dark studio setting. The lighting is dramatic and low-key, with a slight blue tint on the highlights. He is looking directly at the camera with an expression of competence. The aesthetic is clean, technical, and aligned with a high-end developer platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1xWLT5k4MJ3DxwTMFy182rtE00b6ukZTn_e8SWm_bM__CrachBQrHZq4PghVNobgzL7oUACQXvQ-GpZlg2gzyZlV7qCdIH6J3YRyjaeql9TfDp_xEahJtgW_IaJa34l8AERFlNI8TrinAppVNTmij-Qgal7eURX0S7GGY0ecqg-s89096wu9fIXeqvGoE6cvrguogD3_B3NARz0VU7FxcDCChUpldzXfDo07xlUBARTFH3jklxHFpiFX4YS3f6DqePnprjUIP4Q"/>
+<div>
+<div class="font-body-md text-on-surface group-hover:text-primary-container transition-colors">Marcus Thorne</div>
+<div class="text-[10px] text-on-surface-variant">Senior DevOps Engineer</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container" title="Kubernetes">hub</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" title="Security">shield</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" title="React">data_object</span>
+</div>
+</td>
+<td class="px-lg py-md text-right font-code-md text-primary-container font-bold">8,945</td>
+<td class="px-lg py-md text-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]">arrow_drop_up</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-white/[0.02] transition-colors cursor-pointer">
+<td class="px-lg py-md font-code-md text-on-surface-variant">05</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="User" class="w-10 h-10 rounded-lg border border-white/10" data-alt="Close up portrait of a female developer with a friendly and intelligent look. She is in a modern office with bokeh-blurred city lights in the background. The color palette consists of deep blues, charcoal, and pops of electric cyan from her screen reflection. High-resolution, professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfiGOCE1sfWWLlG3bGF0zN8ds-AyaEK6RXAsuiyrEsvcdnWlfmm_G7Io_M9Tt0TkhUAnlpr_bw9gZ1ORFsbS91l7he4Q180J1LfNe5fCK7PZl6FxB4FwXYerJy09zxdwN0HO1KNYemqwkDOC3f925ktf50HC7r4gfAcrFhCQ9jGuzfCGpUBkD8VmEBv67Ccq27vGDi1DS__iZlbm-LSO_1wBonSM0cmxxhSL6OY3e4toGQCDnUeGzAPeCuHUcYU5AJ-wVJoAHosA"/>
+<div>
+<div class="font-body-md text-on-surface group-hover:text-primary-container transition-colors">Lisa Vander</div>
+<div class="text-[10px] text-on-surface-variant">Frontend Architect</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary" title="WebGl">view_in_ar</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container" title="Typescript">javascript</span>
+</div>
+</td>
+<td class="px-lg py-md text-right font-code-md text-primary-container font-bold">8,720</td>
+<td class="px-lg py-md text-center">
+<span class="material-symbols-outlined text-error text-[20px]">arrow_drop_down</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-white/[0.02] transition-colors cursor-pointer">
+<td class="px-lg py-md font-code-md text-on-surface-variant">06</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="User" class="w-10 h-10 rounded-lg border border-white/10" data-alt="A portrait of a male developer in a dark environment illuminated by a matrix-like green and blue light pattern across his face. He is wearing a minimalist tech-wear jacket. The style is edgy, futuristic, and professional, emphasizing the high-performance culture of the Kinetic Forge community." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgHKsQ5nORjaZO2XWOaeSEZ_AbpUl05OwlrS1GmZLQ-zTdhdAZ2wNe7JxyWJOaJB9uq_AVowqEZkyI6Fg8Qbbo0X-NLR9X23EwLQCfbVtNfHhVYr5hTvu3ADLul93bQdvtmWuEIbg6dUZPI8EbBoYfciOeBSTg1mx4UbMsX8QXkaUGORO3hzNhhIiAKOHVLoagLZEGhHqSDJAdz9EfBDWN8g4lcRUthWfgfP6xIoH8bOe0T-Yybn_ldffhfM3F9J408sUP5LQU0A"/>
+<div>
+<div class="font-body-md text-on-surface group-hover:text-primary-container transition-colors">Jordan Smith</div>
+<div class="text-[10px] text-on-surface-variant">Backend Engineer</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container" title="Rust">settings_slow_motion</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" title="SQL">database</span>
+</div>
+</td>
+<td class="px-lg py-md text-right font-code-md text-primary-container font-bold">8,410</td>
+<td class="px-lg py-md text-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">horizontal_rule</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-white/[0.02] transition-colors cursor-pointer">
+<td class="px-lg py-md font-code-md text-on-surface-variant">07</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<img alt="User" class="w-10 h-10 rounded-lg border border-white/10" data-alt="Headshot of a focused female computer scientist. She is in a minimalist lab setting with neon cyan glow coming from a holographic interface in the foreground. The lighting is clean and high-key, with deep blacks providing a strong contrast. The image exudes professional expertise and futuristic technical mastery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlxEHHYJG4OicHCZJiglsjtyKQ99Y2hMyUVsVUlnLTMBmdcho4x7ap4O7mzMToXgWYDhaMsFCmQ1VmjOSanjkuMGCQDo68PIfkWlsQ6r7dJ3naaDngDiobkgP8RfMpK6nHP-bKlIYZouXrGp5wU-Qv4qWnurdvs3vzrlkRUjnI7DRL_WxkebPT2LeOOfRQsPvgFxMEccjzVL6OBJcnuxM3OLYB8nUtqrrApwy1YMXGA2c95eVtU-JNfOW86B6jemivFMW23Rm_gw"/>
+<div>
+<div class="font-body-md text-on-surface group-hover:text-primary-container transition-colors">Maya Dragan</div>
+<div class="text-[10px] text-on-surface-variant">AI Researcher</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary-container" title="Python">terminal</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container" title="Math">calculate</span>
+</div>
+</td>
+<td class="px-lg py-md text-right font-code-md text-primary-container font-bold">8,290</td>
+<td class="px-lg py-md text-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]">arrow_drop_up</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md text-center border-t border-white/5 bg-white/[0.01]">
+<button class="text-label-md font-bold text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-sm mx-auto">
+                            LOAD MORE CANDIDATES
+                            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Side: Sidebar Filters & User Summary -->
+<div class="xl:col-span-4 space-y-lg">
+<!-- Personal Rank Summary -->
+<div class="glass-card rounded-xl p-lg border border-primary-container/20 shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+<h4 class="text-label-md font-bold text-primary-container uppercase tracking-widest mb-md">My Standing</h4>
+<div class="flex items-center gap-md mb-lg">
+<div class="w-16 h-16 rounded-full border-2 border-primary-container p-0.5">
+<img alt="Profile" class="w-full h-full rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaKpdtug1ldsb0eQZiG5P-rxESBKVbMYJpPzgKb9cYonirp4y65ZX3IcQm5_LRLfPK7lc79MH2JGkWgzuWzzOOQ-yoVF9oNuVYY_w_HnqYO4g6sh3ApvGh4KtDWIltUMi9sRq31e5RMmVMwMOvAAaID-1TH9l__xVEUBiNzZe0ODuy1mLPkGTLT24wriVUxHrE72K3G8JAEMmVG4gBaSaV-3ippFG-fngz3Q9BwFHcEqXcDTiXUEZ3Q6F7_mMJOihPrA4tLDeDAg"/>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">Rank #142</div>
+<div class="text-body-sm text-on-surface-variant">Top 5% Globally</div>
+</div>
+</div>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between text-label-md mb-xs">
+<span class="text-on-surface-variant">KINETIC SCORE</span>
+<span class="text-primary-container font-bold">4,120 / 5,000</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container shadow-[0_0_10px_#00f0ff]" style="width: 82.4%"></div>
+</div>
+</div>
+<div class="p-sm bg-white/5 rounded border border-white/10 flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">To next rank (#141)</span>
+<span class="font-code-md text-on-surface font-bold">+85 KS</span>
+</div>
+<button class="w-full py-sm rounded bg-white/5 border border-white/10 hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container transition-all font-bold text-label-md active:scale-95">
+                            VIEW DETAILED ANALYTICS
+                        </button>
+</div>
+</div>
+<!-- Filter Sidebar -->
+<div class="glass-card rounded-xl p-lg space-y-xl">
+<div>
+<h4 class="text-label-md font-bold text-on-surface uppercase tracking-widest mb-md">Specialization</h4>
+<div class="space-y-sm">
+<label class="flex items-center gap-md group cursor-pointer">
+<input checked="" class="w-4 h-4 bg-surface-container border-white/20 rounded text-primary-container focus:ring-primary-container focus:ring-offset-surface" type="checkbox"/>
+<span class="text-body-md text-on-surface group-hover:text-primary-container transition-colors">Frontend Architecture</span>
+</label>
+<label class="flex items-center gap-md group cursor-pointer">
+<input checked="" class="w-4 h-4 bg-surface-container border-white/20 rounded text-primary-container focus:ring-primary-container focus:ring-offset-surface" type="checkbox"/>
+<span class="text-body-md text-on-surface group-hover:text-primary-container transition-colors">Backend Systems</span>
+</label>
+<label class="flex items-center gap-md group cursor-pointer">
+<input class="w-4 h-4 bg-surface-container border-white/20 rounded text-primary-container focus:ring-primary-container focus:ring-offset-surface" type="checkbox"/>
+<span class="text-body-md text-on-surface group-hover:text-primary-container transition-colors">AI &amp; ML Research</span>
+</label>
+<label class="flex items-center gap-md group cursor-pointer">
+<input class="w-4 h-4 bg-surface-container border-white/20 rounded text-primary-container focus:ring-primary-container focus:ring-offset-surface" type="checkbox"/>
+<span class="text-body-md text-on-surface group-hover:text-primary-container transition-colors">Blockchain &amp; Web3</span>
+</label>
+</div>
+</div>
+<div>
+<h4 class="text-label-md font-bold text-on-surface uppercase tracking-widest mb-md">Timeframe</h4>
+<div class="grid grid-cols-2 gap-sm">
+<button class="py-2 rounded border border-white/10 text-body-sm bg-white/5 text-on-surface font-bold">This Month</button>
+<button class="py-2 rounded border border-white/5 text-body-sm text-on-surface-variant hover:bg-white/5">This Year</button>
+<button class="py-2 rounded border border-white/5 text-body-sm text-on-surface-variant hover:bg-white/5">All Time</button>
+<button class="py-2 rounded border border-white/5 text-body-sm text-on-surface-variant hover:bg-white/5">Custom</button>
+</div>
+</div>
+<div>
+<h4 class="text-label-md font-bold text-on-surface uppercase tracking-widest mb-md">Cohort</h4>
+<select class="w-full bg-surface-container border border-white/10 rounded-lg p-sm text-body-md focus:border-primary-container focus:ring-0 outline-none">
+<option>Alpha Cohort (2024)</option>
+<option>Beta Cohort (2023)</option>
+<option>Gamma Cohort (2023)</option>
+<option>Founders Club</option>
+</select>
+</div>
+<button class="w-full flex items-center justify-center gap-sm py-md rounded-xl bg-primary-container/10 border border-primary-container/30 text-primary-container font-bold text-label-md hover:bg-primary-container/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">restart_alt</span>
+                        RESET FILTERS
+                    </button>
+</div>
+<!-- Ad/Promo Card -->
+<div class="relative rounded-xl overflow-hidden group cursor-pointer aspect-video md:aspect-square xl:aspect-[3/4]">
+<img alt="Join Sprints" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A futuristic cybersecurity control room with glowing blue holographic interfaces and terminal screens. A team of diverse developers are collaborating intensely. The scene is high-energy, technical, and atmospheric, with a shallow depth of field focusing on a central monitor. Deep charcoal and cyan tones dominate the cinematic composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeJ_dfx8nKrh_hLvb_PsQ3wNdEpGcEiF_veT5WdRjIqyIVb7SZo3iy_SJsXavr-vWXS9WJkXZgbQImfk_6jK6n2atJKK7272vgEHZ0m5PQINErVmRHLzyNuRiRfnxyUUccT4fpFOnfwpQjsudmwkyhoVAZZllIL9CfSsNUwFR2CTDeb_vvSzQykhDpXQVkg7BaWMnqdh1yBeHJEgZpqqucmgvaEFxBRHl5JNnioISTZC7hhwDtgIQ7DKjeJcoHE1U73SZR07ZIqw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<span class="text-[10px] bg-secondary text-on-secondary px-sm py-xs rounded font-bold tracking-widest uppercase mb-sm inline-block">SPONSORED CHALLENGE</span>
+<h5 class="text-headline-md text-on-surface font-bold mb-xs">Quantum Cryptography Sprint</h5>
+<p class="text-body-sm text-on-surface/80 mb-md">Top 10 finishers earn the 'Void Runner' badge and +500 KS.</p>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded font-bold text-label-md shadow-lg shadow-primary-container/20">JOIN SPRINT</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Mobile Nav -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface/80 backdrop-blur-xl border-t border-white/10 md:hidden z-50 flex justify-around py-sm px-md">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">DASH</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="text-[10px] font-bold">TOP</span>
+</button>
+<button class="flex flex-col items-center -mt-6">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center shadow-lg shadow-primary-container/40 text-on-primary-container">
+<span class="material-symbols-outlined">add</span>
+</div>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-[10px] font-bold">FORGE</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">ME</span>
+</button>
+</nav>
+<script>
+        // Simple interactive elements
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Toggle logic placeholder
+        const globalBtn = document.querySelector('button:contains("GLOBAL")');
+        const regionalBtn = document.querySelector('button:contains("REGIONAL")');
+        
+        // Custom contains selector for button toggling (vanilla equivalent)
+        const btns = document.querySelectorAll('header button');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_15px_rgba(0,240,255,0.3)]');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_15px_rgba(0,240,255,0.3)]');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

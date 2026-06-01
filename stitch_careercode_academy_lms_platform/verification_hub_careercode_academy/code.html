@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification Hub | CareerCode Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+        
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #0a0a0c;
+        }
+        
+        .kinetic-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 240, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kinetic-line {
+            background: linear-gradient(180deg, #00f0ff 0%, transparent 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131315;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b494b;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#e9ddff",
+                      "secondary-fixed-dim": "#d1bcff",
+                      "on-primary-fixed-variant": "#004f54",
+                      "tertiary-fixed-dim": "#ffb1c3",
+                      "secondary": "#d1bcff",
+                      "surface-bright": "#39393b",
+                      "outline-variant": "#3b494b",
+                      "surface-tint": "#00dbe9",
+                      "on-error": "#690005",
+                      "surface-container": "#201f21",
+                      "secondary-container": "#7000ff",
+                      "primary": "#dbfcff",
+                      "surface-variant": "#353437",
+                      "surface-container-lowest": "#0e0e10",
+                      "inverse-surface": "#e5e1e4",
+                      "on-secondary-fixed": "#23005b",
+                      "primary-fixed": "#7df4ff",
+                      "inverse-primary": "#006970",
+                      "tertiary-fixed": "#ffd9e0",
+                      "surface-container-highest": "#353437",
+                      "background": "#131315",
+                      "primary-container": "#00f0ff",
+                      "on-tertiary-container": "#bb0058",
+                      "surface": "#131315",
+                      "primary-fixed-dim": "#00dbe9",
+                      "inverse-on-surface": "#313032",
+                      "on-surface-variant": "#b9cacb",
+                      "surface-container-low": "#1c1b1d",
+                      "tertiary": "#fff3f4",
+                      "on-secondary-container": "#ddcdff",
+                      "on-tertiary-fixed-variant": "#8f0041",
+                      "on-background": "#e5e1e4",
+                      "on-surface": "#e5e1e4",
+                      "on-tertiary": "#66002c",
+                      "error-container": "#93000a",
+                      "surface-container-high": "#2a2a2c",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary": "#3c0090",
+                      "on-secondary-fixed-variant": "#5700c9",
+                      "surface-dim": "#131315",
+                      "tertiary-container": "#ffccd6",
+                      "on-primary-fixed": "#002022",
+                      "outline": "#849495",
+                      "on-tertiary-fixed": "#3f0019",
+                      "on-primary-container": "#006970",
+                      "error": "#ffb4ab",
+                      "on-primary": "#00363a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "gutter": "20px",
+                      "max-width-content": "800px",
+                      "xl": "40px",
+                      "margin-desktop": "64px",
+                      "md": "16px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "body-md": ["Geist"],
+                      "body-lg": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "code-md": ["JetBrains Mono"],
+                      "body-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "code-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen kinetic-grid">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+<div class="flex items-center gap-md">
+<img alt="CareerCode Academy Logo" class="w-8 h-8" src="https://lh3.googleusercontent.com/aida/ADBb0uiwS-rzrG2lcF7aoVn7CpW4B5L3zIyNa9KhW2HavMPGt_QStBXi62iCb0aR3vqle_kTPLovSQiKRkDePAjUHQsuTxL31kDBZsTJ1DzqtheL0HSm0h9NG08Bcdus_gtkqwBfHySNTe97vIUH5LdIBHeZ8lXBCm0ndD34K1Huszey-lpdA1dGvUP8hxwqBJZLV4wE073pwyfbjEny8Gwk3w53pHXdx2MWd1v20vV-72kF0TvCTpfRc6uFRQ"/>
+<span class="font-headline-md text-headline-md font-bold text-primary-container">DevVerify</span>
+</div>
+<div class="hidden md:flex gap-lg items-center h-full">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-primary font-bold border-b-2 border-primary h-full flex items-center" href="#">Verify Skills</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Curriculum</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Leaderboard</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFOwhazM3T5AmOn2hzCkpTQjzZxm6eJ3LKXTTifU4BZr1TpKmnDo2lhuYn22leAPTmo2_djPssYa_AygbkjqxV78xyp3ZR6QnIDrkzIN_0UUf5W4LEAgOMBATKWvAASFIvpL9YIfiijcGavJSoF7UsDaDGoue9aAIYYRngHJBSB97Zl8WqhDBqOZG3K7b92p9fnUT3xpomHBgowFkiUADRTd3urAkBOjDhg1-FjrAg_Jj0vgrw1RO8U5yDg3vJMcotR39gcA6S-A"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full w-64 bg-surface-container-low/50 backdrop-blur-lg border-r border-outline-variant/10 py-lg z-40 pt-24">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-variant/20 transition-all duration-300">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center">
+<img alt="Academy Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida/ADBb0uiwS-rzrG2lcF7aoVn7CpW4B5L3zIyNa9KhW2HavMPGt_QStBXi62iCb0aR3vqle_kTPLovSQiKRkDePAjUHQsuTxL31kDBZsTJ1DzqtheL0HSm0h9NG08Bcdus_gtkqwBfHySNTe97vIUH5LdIBHeZ8lXBCm0ndD34K1Huszey-lpdA1dGvUP8hxwqBJZLV4wE073pwyfbjEny8Gwk3w53pHXdx2MWd1v20vV-72kF0TvCTpfRc6uFRQ"/>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-primary-fixed">Pro Academy</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Elite Tier</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-unit px-sm">
+<a class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-variant/20 hover:text-primary transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded bg-primary-container/10 text-primary border-r-4 border-primary transition-all duration-300" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span class="text-label-md font-label-md">Verify Skills</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-variant/20 hover:text-primary transition-all duration-300" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-label-md font-label-md">Curriculum</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-variant/20 hover:text-primary transition-all duration-300" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="text-label-md font-label-md">Leaderboard</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg space-y-unit">
+<button class="w-full py-sm bg-primary-container text-on-primary-container font-bold rounded-lg hover:brightness-110 active:scale-95 transition-all mb-md">Upgrade to Pro</button>
+<a class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:text-error transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-12 px-margin-mobile md:px-lg">
+<div class="max-w-[1200px] mx-auto">
+<!-- Header Section -->
+<div class="mb-xl relative">
+<div class="absolute -left-4 top-0 h-full w-1 kinetic-line"></div>
+<h1 class="font-display-lg text-display-lg text-primary-fixed mb-xs">Verification Hub</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-content">Bridge the gap between learning and professional mastery. Validate your technical prowess and unlock career opportunities.</p>
+</div>
+<!-- Global Status Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+<!-- Kinetic Score Card -->
+<div class="glass-card p-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Kinetic Score</span>
+<div class="flex items-baseline gap-xs mt-sm">
+<span class="font-display-lg text-display-lg text-primary-container">2,840</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Global Rank: #42</span>
+</div>
+</div>
+<div class="mt-lg h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container glow-cyan" style="width: 78%"></div>
+</div>
+</div>
+<!-- Verified Skills Card -->
+<div class="glass-card p-lg rounded-xl flex items-center gap-lg">
+<div class="w-16 h-16 shrink-0 relative">
+<img alt="Verification Badge" class="w-full h-full drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]" src="https://lh3.googleusercontent.com/aida/ADBb0uidQLB6s4o9IvkhA8COaawJDbhQIqZEUP29D0vMc4OiseIHWQ5bRHZc63P8MLJnXz06i1nFczpZem8jQHDA4Vt7Ff8CPuIHJtODVdJWk7N7hBasA_BkerCegNVGaA0tufyDY2jrYs0T0vhRqy0X-dVJdkw3d5wv4VK3742CtkswHsiwHtp-vHVwyrtiiIdG2BKxo40uGwZksJKRPzP4oz1XGUZYTJKov-kHFk6sR-TAd0Bn7wSIMYrFoQ"/>
+</div>
+<div>
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Verified Mastery</span>
+<div class="flex items-baseline gap-xs mt-sm">
+<span class="font-display-lg text-display-lg text-secondary">12</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Skills Confirmed</span>
+</div>
+</div>
+</div>
+<!-- Elite Status CTA -->
+<div class="bg-primary-container/10 border border-primary-container/30 p-lg rounded-xl flex flex-col justify-center relative group cursor-pointer hover:bg-primary-container/20 transition-all">
+<div class="flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h4 class="font-headline-md text-headline-md text-primary-fixed">Unlock Elite Status</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Complete 3 Senior-tier challenges to enter the Elite Talent Pool.</p>
+<div class="flex items-center text-primary-container font-label-md text-label-md uppercase tracking-widest gap-sm group-hover:gap-md transition-all">
+                        View Requirements <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Challenges Area -->
+<div class="lg:col-span-8">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary">Available Challenges</h2>
+<div class="flex gap-sm">
+<button class="px-md py-xs glass-card text-label-md font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">All</button>
+<button class="px-md py-xs glass-card text-label-md font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Frontend</button>
+<button class="px-md py-xs glass-card text-label-md font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Backend</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Challenge Card 1 -->
+<div class="glass-card rounded-xl p-md border-l-4 border-l-primary-container hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] transition-all group">
+<div class="flex justify-between mb-md">
+<span class="text-[10px] font-code-md text-primary-container bg-primary-container/10 px-sm py-0.5 rounded">FRONTEND</span>
+<span class="text-[10px] font-code-md text-secondary border border-secondary/30 px-sm py-0.5 rounded uppercase">Senior</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface mb-sm group-hover:text-primary-container transition-colors">Advanced React Optimization</h3>
+<div class="flex items-center gap-md text-on-surface-variant text-body-sm font-body-sm mb-lg">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">schedule</span> 45 mins</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">military_tech</span> Verified Badge</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-label-md font-label-md text-primary-container">UNLOCKED</span>
+</div>
+<button class="px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg hover:scale-105 active:scale-95 transition-transform">Start Challenge</button>
+</div>
+</div>
+<!-- Challenge Card 2 -->
+<div class="glass-card rounded-xl p-md border-l-4 border-l-outline-variant group grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
+<div class="flex justify-between mb-md">
+<span class="text-[10px] font-code-md text-on-surface-variant bg-surface-variant/30 px-sm py-0.5 rounded">INFRASTRUCTURE</span>
+<span class="text-[10px] font-code-md text-on-surface-variant border border-outline-variant px-sm py-0.5 rounded uppercase">Lead</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface mb-sm">K8s Cluster Resilience Audit</h3>
+<div class="flex items-center gap-md text-on-surface-variant text-body-sm font-body-sm mb-lg">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">schedule</span> 120 mins</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">priority_high</span> Priority Hire</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<span class="text-label-md font-label-md text-on-surface-variant">LOCKED (Req. Lvl 20)</span>
+</div>
+<button class="px-md py-sm border border-outline-variant text-on-surface-variant font-bold rounded-lg cursor-not-allowed">Locked</button>
+</div>
+</div>
+<!-- Challenge Card 3 -->
+<div class="glass-card rounded-xl p-md border-l-4 border-l-secondary group hover:shadow-[0_0_30px_rgba(209,188,255,0.1)] transition-all">
+<div class="flex justify-between mb-md">
+<span class="text-[10px] font-code-md text-secondary bg-secondary/10 px-sm py-0.5 rounded">SYSTEM DESIGN</span>
+<span class="text-[10px] font-code-md text-secondary border border-secondary/30 px-sm py-0.5 rounded uppercase">Mid-Level</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface mb-sm">Distributed Cache Consistency</h3>
+<div class="flex items-center gap-md text-on-surface-variant text-body-sm font-body-sm mb-lg">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">schedule</span> 60 mins</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">military_tech</span> Silver Seal</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-md font-label-md text-secondary">IN PROGRESS (32%)</span>
+</div>
+<button class="px-md py-sm bg-secondary text-on-secondary font-bold rounded-lg hover:scale-105 transition-transform">Resume</button>
+</div>
+</div>
+<!-- Challenge Card 4 -->
+<div class="glass-card rounded-xl p-md border-l-4 border-l-primary-container hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] transition-all group">
+<div class="flex justify-between mb-md">
+<span class="text-[10px] font-code-md text-primary-container bg-primary-container/10 px-sm py-0.5 rounded">BACKEND</span>
+<span class="text-[10px] font-code-md text-secondary border border-secondary/30 px-sm py-0.5 rounded uppercase">Senior</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface mb-sm group-hover:text-primary-container transition-colors">Rust Memory Safety Mastery</h3>
+<div class="flex items-center gap-md text-on-surface-variant text-body-sm font-body-sm mb-lg">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">schedule</span> 90 mins</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-md">military_tech</span> Verified Badge</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-label-md font-label-md text-primary-container">UNLOCKED</span>
+</div>
+<button class="px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg hover:scale-105 active:scale-95 transition-transform">Start Challenge</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- My Active Verifications -->
+<section class="glass-card rounded-xl p-lg">
+<h2 class="font-headline-md text-[20px] text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">pending_actions</span> Active Reviews
+                        </h2>
+<div class="space-y-md">
+<div class="p-md bg-surface-variant/20 rounded-lg border border-outline-variant/20">
+<div class="flex justify-between mb-xs">
+<p class="font-label-md text-label-md text-on-surface">System Architecture</p>
+<p class="text-[10px] font-code-md text-secondary-fixed-dim">REVIEWING</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full">
+<div class="h-full bg-secondary-fixed-dim" style="width: 85%"></div>
+</div>
+<span class="text-[10px] font-code-md text-on-surface-variant">Est: 2h</span>
+</div>
+</div>
+<div class="p-md bg-surface-variant/20 rounded-lg border border-outline-variant/20">
+<div class="flex justify-between mb-xs">
+<p class="font-label-md text-label-md text-on-surface">API Performance Tuning</p>
+<p class="text-[10px] font-code-md text-primary-container">UPLOADING</p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute h-full bg-primary-container w-1/3 animate-[slide_2s_infinite_linear]"></div>
+</div>
+<span class="text-[10px] font-code-md text-on-surface-variant">42%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Verification Benefits -->
+<section class="glass-card rounded-xl p-lg relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container/10 blur-[60px] rounded-full"></div>
+<h2 class="font-headline-md text-[20px] text-primary mb-lg">Why Verify?</h2>
+<ul class="space-y-lg relative z-10">
+<li class="flex gap-md">
+<div class="shrink-0 w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-md">visibility</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-primary-fixed">3x More Visibility</p>
+<p class="text-body-sm text-on-surface-variant text-[13px]">Verified profiles are prioritized in recruiter search algorithms.</p>
+</div>
+</li>
+<li class="flex gap-md">
+<div class="shrink-0 w-8 h-8 rounded bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-md">work</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary-fixed-dim">Elite Job Boards</p>
+<p class="text-body-sm text-on-surface-variant text-[13px]">Access exclusive listings from Tier-1 tech companies.</p>
+</div>
+</li>
+<li class="flex gap-md">
+<div class="shrink-0 w-8 h-8 rounded bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-md">payments</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-tertiary-fixed-dim">Higher Entry Pay</p>
+<p class="text-body-sm text-on-surface-variant text-[13px]">Our partners offer a 15% salary premium for verified hires.</p>
+</div>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick action -->
+<button class="fixed bottom-margin-mobile right-margin-mobile md:bottom-lg md:right-lg w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-16 bg-surface px-md py-sm rounded-lg border border-primary-container/30 text-primary opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">New Assessment</span>
+</button>
+<style>
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+    </style>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

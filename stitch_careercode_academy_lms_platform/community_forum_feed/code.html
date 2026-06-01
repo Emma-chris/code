@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerCode Academy | Developer Community Forum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#5700c9",
+                    "primary-container": "#00f0ff",
+                    "inverse-on-surface": "#313032",
+                    "tertiary-container": "#ffccd6",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#7df4ff",
+                    "outline-variant": "#3b494b",
+                    "tertiary-fixed-dim": "#ffb1c3",
+                    "on-tertiary-fixed-variant": "#8f0041",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#ffd9e0",
+                    "on-tertiary-container": "#bb0058",
+                    "on-primary": "#00363a",
+                    "secondary-fixed-dim": "#d1bcff",
+                    "surface": "#131315",
+                    "inverse-surface": "#e5e1e4",
+                    "surface-bright": "#39393b",
+                    "primary-fixed-dim": "#00dbe9",
+                    "on-tertiary-fixed": "#3f0019",
+                    "on-surface": "#e5e1e4",
+                    "outline": "#849495",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-container": "#ddcdff",
+                    "secondary-container": "#7000ff",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-variant": "#353437",
+                    "secondary": "#d1bcff",
+                    "on-tertiary": "#66002c",
+                    "surface-container-high": "#2a2a2c",
+                    "on-surface-variant": "#b9cacb",
+                    "on-secondary": "#3c0090",
+                    "inverse-primary": "#006970",
+                    "tertiary": "#fff3f4",
+                    "surface-container-highest": "#353437",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-background": "#e5e1e4",
+                    "surface-container": "#201f21",
+                    "primary": "#dbfcff",
+                    "surface-dim": "#131315",
+                    "on-secondary-fixed": "#23005b",
+                    "background": "#131315",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#002022",
+                    "surface-tint": "#00dbe9",
+                    "surface-container-low": "#1c1b1d",
+                    "on-primary-container": "#006970"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "max-width-content": "800px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "20px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "code-md": ["JetBrains Mono"],
+                    "headline-md": ["Geist"],
+                    "body-md": ["Geist"],
+                    "body-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "code-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0c;
+            color: #e5e1e4;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .kinetic-line {
+            width: 1px;
+            background: linear-gradient(to bottom, #00f0ff, transparent);
+        }
+
+        .glass-level-1 {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .glass-level-2 {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+        }
+
+        .glass-level-3 {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(40px);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .cyan-glow-hover:hover {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        /* SideNav specific interaction from JSON */
+        .sidenav-active {
+            box-shadow: 4px 0 15px -5px rgba(0, 240, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="dark bg-background">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-margin-desktop py-md w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-primary tracking-tighter font-bold">CareerCode Academy</span>
+<div class="hidden md:flex items-center bg-surface-container-low border border-white/10 rounded-full px-md py-xs gap-sm w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface w-full p-0" placeholder="Search discussions..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 font-label-md text-label-md" href="#">Discussions</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 font-label-md text-label-md" href="#">Learning Paths</a>
+<div class="flex items-center gap-md ml-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90">forum</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="A professional studio headshot of a software engineer in a dark tech-focused environment. The lighting is dramatic with a soft cyan rim light that matches the futuristic UI theme. The person has a friendly but focused expression, wearing modern dark apparel. High-resolution digital photography with deep contrast and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtXoxOWqa_mLsoCpFUycW9sen6p8XlEdHVy58tf4im2dF6-yJXPezY5dxJH-O4n8uMaz-TUhRAOXPZn1eIJRY9coca731bFA-hbZWbz4CgL6eeSaJi_h6KTqpFDq3WsHOImopgLULeXjJG-NMd5lJvmvvNd0s0YucmjxciG-_79-Xyotrr2h1pWKNeDvhhMfgrdotBgjy7Pmg0S7zLuv1M6Ffd9LkahXMRGqoN8wFpOlOL8P10VIbK1SXh868EZVjq0Nx2OtZ4wA"/>
+</div>
+<button class="bg-primary-container text-on-primary-container px-md py-xs rounded-full font-label-md text-label-md font-bold scale-95 active:scale-90 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+                    Start Discussion
+                </button>
+</div>
+</nav>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] w-64 fixed left-0 top-[72px] bg-surface-container-low/40 backdrop-blur-lg border-r border-white/10 py-lg gap-sm z-40">
+<div class="px-lg mb-lg">
+<div class="flex items-center gap-sm">
+<div class="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-primary font-black text-[18px] leading-tight">CareerCode</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Developer Forum</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-xs overflow-y-auto custom-scrollbar">
+<a class="bg-primary/10 text-primary border-r-2 border-primary flex items-center gap-md p-md sidenav-active" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Trending</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-md text-label-md">My Posts</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Categories</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-label-md text-label-md">Code Showcase</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md p-md hover:bg-white/5 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Mentor Corner</span>
+</a>
+</nav>
+<div class="mt-auto px-md">
+<div class="bg-primary-container/10 border border-primary/20 rounded-xl p-md">
+<p class="text-primary font-bold text-label-md mb-xs">Pro Upgrade</p>
+<p class="text-body-sm text-on-surface-variant text-[11px] mb-md">Unlock advanced code reviews and mentor priority.</p>
+<button class="w-full bg-primary text-on-primary py-xs rounded font-bold text-label-md text-[11px]">Upgrade Now</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 px-margin-mobile md:px-lg py-lg bg-background min-h-screen">
+<div class="flex flex-col xl:flex-row gap-lg max-w-[1400px] mx-auto">
+<!-- Discussion Feed -->
+<div class="flex-1 max-w-content mx-auto w-full">
+<div class="flex items-center justify-between mb-lg">
+<h1 class="font-headline-md text-headline-md text-on-surface">Recent Discussions</h1>
+<div class="flex gap-sm">
+<button class="bg-surface-container px-md py-xs rounded-full border border-white/5 text-label-md font-label-md text-primary">Latest</button>
+<button class="hover:bg-surface-container px-md py-xs rounded-full text-label-md font-label-md text-on-surface-variant">Top</button>
+</div>
+</div>
+<!-- Feed Cards -->
+<div class="space-y-md">
+<!-- Card 1 -->
+<article class="glass-level-1 rounded-xl p-lg cursor-pointer transition-all duration-300 cyan-glow-hover group">
+<div class="flex gap-md">
+<div class="flex flex-col items-center gap-xs">
+<button class="material-symbols-outlined text-primary-container group-hover:scale-110 transition-transform">keyboard_arrow_up</button>
+<span class="font-code-md text-code-md text-on-surface">142</span>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-xs">
+<div class="h-6 w-6 rounded-full overflow-hidden border border-white/10">
+<img alt="Author" class="h-full w-full object-cover" data-alt="Close-up portrait of a developer with glasses in a dark office, lit by the glow of multiple computer monitors showing lines of code. The image has a cinematic teal and orange color grade, with sharp focus on the person and a soft bokeh background of glowing server lights. Professional and high-tech atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcbkWhxabZepvhI6TjoVPzU4rn14feMqP0Iy15cuYdrbRkXAsf70gbhfSs-azQKV6c-lIyp7eJ_0V856RRzyhvIL7asRbVx1pjB-_YRY9RfRydpFStYgZbW2M4_MfP23UpwFOLulq5VAq6Pto2kY9_mYMP-SzsSrwrIcykIJhmuia8RhI7VmAK6yJ5rFTLfKwhf2n4nw_LBTv6I0BHQ0l8Yj-fPIMWqWUe8S6s6nA0d0lu6QVfKdREBLposfC0Zl30sgQk6LsbHw"/>
+</div>
+<span class="text-body-sm text-on-surface-variant font-medium">alex_dev88</span>
+<span class="text-body-sm text-on-surface-variant/50">• 2h ago</span>
+<span class="ml-auto bg-primary/10 text-primary px-xs py-[2px] rounded text-[10px] font-bold border border-primary/20">#React</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors mb-sm">Optimizing Next.js 14 Server Components for high-traffic dashboards</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-md">I've been experimenting with the new cache() patterns and partial pre-rendering. Here are the performance benchmarks we observed when scaling to 50k concurrent users...</p>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+<span class="font-label-md text-label-md">24 comments</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="font-label-md text-label-md">Share</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant ml-auto">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-level-1 rounded-xl p-lg cursor-pointer transition-all duration-300 cyan-glow-hover group">
+<div class="flex gap-md">
+<div class="flex flex-col items-center gap-xs">
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_up</button>
+<span class="font-code-md text-code-md text-on-surface">89</span>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-xs">
+<div class="h-6 w-6 rounded-full overflow-hidden border border-white/10">
+<img alt="Author" class="h-full w-full object-cover" data-alt="Portrait of a young female software engineer looking confidently into the camera, set in a modern minimalist workspace with lush green plants and soft ambient lighting. The UI-inspired aesthetic features a deep obsidian background with vibrant cyan and violet light accents reflecting off glass surfaces. Sharp, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRkyKIPqtw-cC_bnClggab3K8WZ_M0lHf6tf_skPUcRM7enH7gwh03VlcYx8OlOZwhv9391LWLVkWoZjaRjobI2BagQI5ucJjJkGQcp4RpioeyM_FWt_4htP0FL1RXvcpGSFCjGy_DN459fyNcAPx-2pu4SK3qo4uCCq2nweFSBJ6OJleUE8SOhBF271-e9lHVTKowRJ59gA-i67t3alXI2IoGdwR1zmJh-FCjIVskXvDY7ttQtQLzTHK8Bt6lUz-JmUDYAifRiQ"/>
+</div>
+<span class="text-body-sm text-on-surface-variant font-medium">sarah_codes</span>
+<span class="text-body-sm text-on-surface-variant/50">• 5h ago</span>
+<span class="ml-auto bg-tertiary-container/10 text-tertiary-container px-xs py-[2px] rounded text-[10px] font-bold border border-tertiary-container/20">#CareerAdvice</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors mb-sm">How I negotiated a $40k increase during my mid-level promotion</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-md">Many developers overlook the power of internal leverage. I've documented my step-by-step strategy for tracking impact and presenting a data-driven case for market adjustment...</p>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+<span class="font-label-md text-label-md">56 comments</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="font-label-md text-label-md">Share</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant ml-auto">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 (Trending Pulsing) -->
+<article class="glass-level-1 rounded-xl p-lg cursor-pointer transition-all duration-300 border-l-4 border-l-primary-container/40 cyan-glow-hover group">
+<div class="flex gap-md">
+<div class="flex flex-col items-center gap-xs">
+<button class="material-symbols-outlined text-primary-container">keyboard_arrow_up</button>
+<span class="font-code-md text-code-md text-on-surface">312</span>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-xs">
+<div class="flex items-center gap-1 animate-pulse">
+<span class="h-2 w-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(0,240,255,0.8)]"></span>
+<span class="text-[10px] text-primary-container font-black uppercase tracking-tighter">Trending Now</span>
+</div>
+<span class="text-body-sm text-on-surface-variant font-medium ml-sm">tech_lead_juan</span>
+<span class="text-body-sm text-on-surface-variant/50">• 1h ago</span>
+<span class="ml-auto bg-primary-container/10 text-primary-container px-xs py-[2px] rounded text-[10px] font-bold border border-primary-container/20 font-code-md">#Showcase</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container transition-colors mb-sm">Unveiling "Nebula": A high-performance 2D physics engine written in Rust</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-md">After 6 months of development, I'm open-sourcing my custom physics engine. It uses spatial partitioning and SIMD for extreme performance on low-end hardware. Check out the demo!</p>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+<span class="font-label-md text-label-md">112 comments</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span class="font-label-md text-label-md">4.2k stars</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Right Sidebar Widgets -->
+<aside class="w-full xl:w-80 flex flex-col gap-lg">
+<!-- Trending Topics -->
+<section class="glass-level-2 rounded-xl p-lg">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<h2 class="font-headline-sm text-on-surface font-bold text-[18px]">Trending Topics</h2>
+</div>
+<div class="space-y-sm">
+<a class="flex items-center justify-between group p-sm hover:bg-white/5 rounded transition-all" href="#">
+<span class="font-code-md text-body-sm text-on-surface-variant group-hover:text-primary">#RustLang</span>
+<span class="text-[11px] text-on-surface-variant/50">1.2k posts</span>
+</a>
+<a class="flex items-center justify-between group p-sm hover:bg-white/5 rounded transition-all" href="#">
+<span class="font-code-md text-body-sm text-on-surface-variant group-hover:text-primary">#WebAssembly</span>
+<span class="text-[11px] text-on-surface-variant/50">843 posts</span>
+</a>
+<a class="flex items-center justify-between group p-sm hover:bg-white/5 rounded transition-all" href="#">
+<span class="font-code-md text-body-sm text-on-surface-variant group-hover:text-primary">#SystemDesign</span>
+<span class="text-[11px] text-on-surface-variant/50">2.1k posts</span>
+</a>
+<a class="flex items-center justify-between group p-sm hover:bg-white/5 rounded transition-all" href="#">
+<span class="font-code-md text-body-sm text-on-surface-variant group-hover:text-primary">#AIOps</span>
+<span class="text-[11px] text-on-surface-variant/50">530 posts</span>
+</a>
+</div>
+<button class="w-full mt-md text-primary font-label-md text-label-md hover:underline">Explore all tags</button>
+</section>
+<!-- Top Contributors -->
+<section class="glass-level-3 rounded-xl p-lg border-t-2 border-t-primary/20">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<h2 class="font-headline-sm text-on-surface font-bold text-[18px]">Top Contributors</h2>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<div class="relative">
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary shadow-[0_0_10px_rgba(0,240,255,0.5)]">
+<img alt="Contributor" class="h-full w-full object-cover" data-alt="A portrait of a highly respected open-source contributor, styled with a futuristic cyberpunk aesthetic. Deep navy and charcoal background with subtle cyan data stream overlays. The lighting is low-key, emphasizing the contours of the face with sharp cyan highlights. Professional and authoritative visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWnLtCBk5RduOEecBVGMB04t9c7lXtFjORhqxbP7Cbxt9eP-OlszWE1Xfj9CDtLGRzwh9a57B5N53aIvSwacaGdBY4xOLXUCI9NXiq6-G28cBvW_O2K6ULodeMzRzSglIDRbrbRIg15_vw7nZVFoz9NpMdG4yhyR6cG1ctVMEsLkTIejYEb2Mbajs5LS2DUQ4Wsm8c5PpBFT5PkMAwjky6uMlJuSD8nt6caqhmt2SuY8_Y4KOGQWDBjFmLFJgqD5cjjIjRA2FgVQ"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-primary text-on-primary text-[8px] font-black h-4 w-4 flex items-center justify-center rounded-full">1</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">marcus_architect</p>
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest">Level 50 Mentor</p>
+</div>
+<div class="text-right">
+<p class="font-code-md text-label-md text-primary-container">12.4k</p>
+<p class="text-[8px] text-on-surface-variant">PTS</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative">
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-secondary shadow-[0_0_10px_rgba(112,0,255,0.3)]">
+<img alt="Contributor" class="h-full w-full object-cover" data-alt="A studio portrait of a female developer with short dyed hair, wearing a sleek techwear jacket. The background is a dark, abstract digital landscape with soft violet and indigo light glows. The aesthetic is clean, modern, and highly professional, reflecting a top-tier digital contributor in a high-tech community." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaJdCnqDV4nMGBCwyxd0FeeKWnJV0_1a61pox3V_9JzOuBpbpyUwov085uORycAegG_BUG26F9TX7ugTGmSd-RiFUK0srwNmeYHOgJKooHN5KLylfZ6ooBTN6-rY-6PH6pjNGLdD64eH7A85XDatyQ-kBUFDW2MRYv_dx57FlP2j_hmlWgD7v6RKhqekOOjFDe6pZpPGWtGxcNlaoUS2BLbj7PEmVfM9IYg0ecBvmbMLFvqqSg1gf9mcIGfWHhPReFCxvPy4o4Fg"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-secondary text-white text-[8px] font-black h-4 w-4 flex items-center justify-center rounded-full">2</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">elara_codes</p>
+<p class="text-[10px] text-secondary font-bold uppercase tracking-widest">Elite Contributor</p>
+</div>
+<div class="text-right">
+<p class="font-code-md text-label-md text-on-surface">10.1k</p>
+<p class="text-[8px] text-on-surface-variant">PTS</p>
+</div>
+</div>
+<div class="flex items-center gap-md opacity-70">
+<div class="relative">
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-white/20">
+<img alt="Contributor" class="h-full w-full object-cover" data-alt="A candid-style portrait of a senior developer in a high-tech home office environment. Warm low lighting from desktop peripherals creates a moody but focused atmosphere. The background shows hints of mechanical keyboards and glowing hardware. Dark obsidian aesthetic with sharp clarity on the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChhqvNFDNkuq4uLe-bMwZbgZB8hT5aLzjLxTgJDK7VlI_IauhY80SSKxkwmr7MMQEbkzskV26KvxeqKkB5mozg1pY9vM1A5Mfi9CJB1mlkgfDd55H6IYtFD9AWmDdcOlvvpmR2DVKjXan70qiaB0WvdFBcTMMBCnnHjD3G4JWBHzkCgwOJodCn025KdSjW7AsCquBLWbKbbk-JF3V5X_etO-lM4Zaf_jS74AuWVkvopml7KhZeUnwgP4uXrXqziNA3IRIvvDIICA"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-surface-variant text-white text-[8px] font-black h-4 w-4 flex items-center justify-center rounded-full">3</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">dev_dave</p>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Active Member</p>
+</div>
+<div class="text-right">
+<p class="font-code-md text-label-md text-on-surface">8.7k</p>
+<p class="text-[8px] text-on-surface-variant">PTS</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg border border-primary/30 text-primary py-xs rounded font-bold text-label-md hover:bg-primary/10 transition-colors">View Leaderboard</button>
+</section>
+</aside>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom NavBar (from shared components logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-xl border-t border-white/10 flex justify-around py-md z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-[10px] font-bold">Trending</span>
+</button>
+<button class="flex flex-col items-center bg-primary text-on-primary p-xs rounded-full -translate-y-4 shadow-lg">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold">Chat</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for feed cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.parentElement;
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('border-primary', 'shadow-[0_0_10px_rgba(0,240,255,0.2)]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('border-primary', 'shadow-[0_0_10px_rgba(0,240,255,0.2)]');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerCode AI - CodePulse IDE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#d0bcff",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-lowest": "#0e0e0f",
+                        "on-primary-container": "#006970",
+                        "primary": "#dbfcff",
+                        "on-tertiary": "#2f3300",
+                        "border-glass": "rgba(255, 255, 255, 0.08)",
+                        "outline": "#849495",
+                        "on-tertiary-fixed-variant": "#454a00",
+                        "surface-container-highest": "#353436",
+                        "deep-charcoal": "#0A0A0B",
+                        "tertiary-container": "#d6e403",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e3",
+                        "on-primary-fixed": "#002022",
+                        "inverse-primary": "#006970",
+                        "on-secondary": "#3c0091",
+                        "neon-cyan": "#00F0FF",
+                        "surface-container": "#201f20",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-surface": "#e5e2e3",
+                        "electric-purple": "#8B5CF6",
+                        "background": "#131314",
+                        "surface-container-low": "#1c1b1c",
+                        "surface": "#131314",
+                        "on-tertiary-fixed": "#1b1d00",
+                        "on-primary": "#00363a",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "data-yellow": "#E4F222",
+                        "surface-variant": "#353436",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-tertiary-container": "#5d6400",
+                        "on-surface": "#e5e2e3",
+                        "surface-elevated": "#161618",
+                        "tertiary-fixed-dim": "#c3d000",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "inverse-on-surface": "#313031",
+                        "secondary-container": "#571bc1",
+                        "tertiary": "#f5ff76",
+                        "primary-fixed": "#7df4ff",
+                        "on-secondary-fixed": "#23005c",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#3b494b",
+                        "on-secondary-container": "#c4abff",
+                        "surface-bright": "#3a393a",
+                        "surface-dim": "#131314",
+                        "secondary-fixed": "#e9ddff",
+                        "tertiary-fixed": "#dfed1a",
+                        "primary-fixed-dim": "#00dbe9",
+                        "primary-container": "#00f0ff",
+                        "surface-tint": "#00dbe9",
+                        "surface-container-high": "#2a2a2b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "max-width": "1280px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "code-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0B;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .pulse-cyan {
+            animation: pulse-animation 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 240, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+        }
+
+        .code-syntax-keyword { color: #8B5CF6; } /* Electric Purple */
+        .code-syntax-string { color: #E4F222; } /* Data Yellow */
+        .code-syntax-function { color: #00F0FF; } /* Neon Cyan */
+        .code-syntax-comment { color: #849495; } /* Outline */
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.3); }
+
+        .glass-panel {
+            background: rgba(22, 22, 24, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface overflow-hidden h-screen flex">
+<!-- Left Sidebar: SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-deep-charcoal border-r border-border-glass z-50">
+<div class="flex flex-col h-full py-6 px-4 gap-2">
+<div class="mb-8 flex items-center gap-3 px-2">
+<div class="w-8 h-8 bg-neon-cyan flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-deep-charcoal" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-neon-cyan leading-none">Academy</h1>
+<p class="text-[10px] text-on-surface-variant font-label-caps uppercase tracking-widest mt-1">Pro Plan</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-all duration-150 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<!-- Assignments (Active) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container-high text-neon-cyan border-l-2 border-neon-cyan active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="terminal" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-label-caps text-label-caps">Assignments</span>
+</a>
+<!-- My Courses -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-all duration-150 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps">My Courses</span>
+</a>
+<!-- Resources -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-all duration-150 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="folder_open">folder_open</span>
+<span class="font-label-caps text-label-caps">Resources</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-all duration-150 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-border-glass flex flex-col gap-1">
+<div class="bg-surface-container/50 p-4 rounded-xl border border-border-glass mb-4 group cursor-pointer hover:border-neon-cyan/50 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-label-caps text-neon-cyan uppercase">Storage Usage</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">82%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-neon-cyan to-electric-purple w-[82%]"></div>
+</div>
+<button class="mt-4 w-full py-2 bg-surface-container-high hover:bg-surface-container-highest text-white font-label-caps text-[11px] rounded transition-colors">
+                        Upgrade to Plus
+                    </button>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Layout -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- Top Toolbar -->
+<header class="h-14 glass-panel flex items-center justify-between px-6 z-40">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="code">code</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider">PROJECT: AUTH_MODULE.JSX</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border-glass hover:border-neon-cyan/50 transition-all">
+<span class="font-label-caps text-[11px]">React</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-neon-cyan text-deep-charcoal hover:bg-white transition-all font-semibold active:scale-95">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-caps text-[12px] uppercase">Run Code</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-neon-cyan transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-neon-cyan transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 bg-neon-cyan rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-border-glass mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-[12px] font-semibold leading-tight">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant font-label-caps">Senior Dev</p>
+</div>
+<img alt="User profile" class="w-9 h-9 rounded-full border border-neon-cyan/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrmgAR6jmHaFPUeMFqGm_pV6t7KeBLV9HkUUuySMNhHMlJ2CVXYDvwYesEwfoXXD0jWfQKqbsqzxdxLd7aJ4QtZzXoSr4GvBF7-MeiPn-gQKNcn317f8s3C-E6RhkAPXIO2uMY2uJiJaspMvEntinAkPXe5c3PCvJMewl5bF3L5whkmFmQhSFKAI8mOFkl-E8X4TXfsgRA67o2tkGi81AYJC5zMpib7Wi0JWhwtnKYg0NxDLXyGBrJTj_mTVOttYxxsMbkecduXw"/>
+</div>
+</div>
+</header>
+<!-- IDE Panes -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Center Pane: Code Editor -->
+<aside class="w-60 flex flex-col bg-deep-charcoal border-r border-border-glass h-full shrink-0">
+<div class="px-4 py-3 border-b border-border-glass flex items-center justify-between">
+<span class="text-[11px] font-label-caps text-on-surface-variant tracking-widest uppercase">Explorer</span>
+<div class="flex gap-1">
+<button class="p-1 text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[16px]">create_new_folder</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-white">
+<span class="material-symbols-outlined text-[16px]">note_add</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar py-2">
+<!-- src folder -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[18px] text-data-yellow">folder_open</span>
+<span class="text-sm text-on-surface">src</span>
+</div>
+<div class="pl-4 flex flex-col">
+<!-- components folder -->
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder</span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">components</span>
+</div>
+<!-- hooks folder -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder_open</span>
+<span class="text-sm text-on-surface">hooks</span>
+</div>
+<div class="pl-4 flex flex-col">
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-electric-purple">javascript</span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">useAuth.ts</span>
+</div>
+</div>
+</div>
+<!-- Active File: AuthModule.jsx -->
+<div class="flex items-center gap-2 px-4 py-1.5 bg-neon-cyan/5 border-r-2 border-neon-cyan cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[18px] text-neon-cyan">javascript</span>
+<span class="text-sm text-neon-cyan">AuthModule.jsx</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-blue-400">terminal</span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">App.tsx</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 px-4 py-1.5 hover:bg-surface-container/50 cursor-pointer transition-colors group mt-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">css</span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">index.css</span>
+</div>
+</div>
+</aside><section class="flex-1 flex flex-col bg-deep-charcoal border-r border-border-glass">
+<div class="flex items-center bg-surface-container-lowest border-b border-border-glass">
+<div class="px-4 py-3 bg-surface-container text-neon-cyan border-t-2 border-neon-cyan flex items-center gap-2">
+<span class="text-[12px] font-code-md">AuthModule.jsx</span>
+<span class="material-symbols-outlined text-sm opacity-50 hover:opacity-100 cursor-pointer">close</span>
+</div>
+<div class="px-4 py-3 text-on-surface-variant hover:bg-surface-container/30 flex items-center gap-2 cursor-pointer transition-colors">
+<span class="text-[12px] font-code-md">useAuth.ts</span>
+</div>
+</div>
+<div class="flex-1 flex font-code-md text-code-md leading-relaxed overflow-y-auto custom-scrollbar p-6 bg-[#0E0E0F]">
+<div class="mr-6 text-on-surface-variant/30 text-right select-none">
+                        1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12<br/>13<br/>14<br/>15<br/>16<br/>17<br/>18<br/>19<br/>20
+                    </div>
+<div class="flex-1">
+<p><span class="code-syntax-keyword">import</span> React, { useState } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'react'</span>;</p>
+<p><span class="code-syntax-keyword">import</span> { supabase } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'@/lib/supabase'</span>;</p>
+<p> </p>
+<p><span class="code-syntax-keyword">export const</span> <span class="code-syntax-function">AuthModule</span> = () =&gt; {</p>
+<p>  <span class="code-syntax-keyword">const</span> [loading, setLoading] = <span class="code-syntax-function">useState</span>(<span class="code-syntax-keyword">false</span>);</p>
+<p>  <span class="code-syntax-keyword">const</span> [error, setError] = <span class="code-syntax-function">useState</span>(<span class="code-syntax-keyword">null</span>);</p>
+<p> </p>
+<p>  <span class="code-syntax-comment">// Handle sign in interaction</span></p>
+<p>  <span class="code-syntax-keyword">async function</span> <span class="code-syntax-function">handleSignIn</span>(email, password) {</p>
+<p>    <span class="code-syntax-function">setLoading</span>(<span class="code-syntax-keyword">true</span>);</p>
+<p>    <span class="code-syntax-keyword">const</span> { data, error } = <span class="code-syntax-keyword">await</span> supabase.auth.<span class="code-syntax-function">signInWithPassword</span>({</p>
+<p>      email,</p>
+<p>      password</p>
+<p>    });</p>
+<p> </p>
+<p>    <span class="code-syntax-keyword">if</span> (error) <span class="code-syntax-function">setError</span>(error.message);</p>
+<p>    <span class="code-syntax-function">setLoading</span>(<span class="code-syntax-keyword">false</span>);</p>
+<p>  }</p>
+<p> </p>
+<p>  <span class="code-syntax-keyword">return</span> (</p>
+<p>    <span class="code-syntax-keyword">&lt;div</span> <span class="code-syntax-function">className</span>=<span class="code-syntax-string">"p-4 glass-panel"</span><span class="code-syntax-keyword">&gt;</span></p>
+<p>      {<span class="code-syntax-comment">/* Implementation continues... */</span>}</p>
+<p>    <span class="code-syntax-keyword">&lt;/div&gt;</span></p>
+<p>  );</p>
+<p>};</p>
+</div>
+</div>
+<div class="h-8 border-t border-border-glass bg-surface-container-lowest px-4 flex items-center justify-between text-[10px] text-on-surface-variant font-label-caps tracking-widest">
+<div class="flex gap-4">
+<span>UTF-8</span>
+<span>LN 12, COL 42</span>
+<span class="text-neon-cyan flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-neon-cyan rounded-full"></span>
+                            CONNECTED
+                        </span>
+</div>
+<div class="flex gap-4">
+<span>PRETTIER</span>
+<span>ESLINT</span>
+</div>
+</div>
+</section>
+<!-- Right Pane: CodePulse AI Assistant -->
+<section class="w-96 flex flex-col glass-panel border-l-0">
+<div class="p-4 border-b border-border-glass flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-cyan to-electric-purple flex items-center justify-center pulse-cyan shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+<span class="material-symbols-outlined text-deep-charcoal text-[24px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-deep-charcoal rounded-full"></div>
+</div>
+<div>
+<h3 class="font-bold text-sm tracking-tight">CodePulse <span class="text-on-surface-variant font-normal">AI</span></h3>
+<p class="text-[10px] text-neon-cyan font-label-caps">OPTIMIZING MODULE</p>
+</div>
+</div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-6">
+<!-- AI Welcome -->
+<div class="flex flex-col gap-2">
+<div class="p-4 rounded-2xl rounded-tl-none bg-surface-container border border-border-glass max-w-[90%]">
+<p class="text-sm leading-relaxed">Hello Alex! I see you're working on the Supabase authentication module. Would you like me to analyze the security pattern or add a password reset flow?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant ml-2 font-label-caps">10:24 AM</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-2 items-end">
+<div class="p-4 rounded-2xl rounded-tr-none bg-neon-cyan/10 border border-neon-cyan/20 text-on-surface max-w-[90%]">
+<p class="text-sm leading-relaxed">Can you help me implement a custom hook for this that handles persistence?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant mr-2 font-label-caps">10:25 AM</span>
+</div>
+<!-- AI Response with Code Block -->
+<div class="flex flex-col gap-3">
+<div class="p-4 rounded-2xl rounded-tl-none bg-surface-container border border-border-glass max-w-[100%]">
+<p class="text-sm mb-3">Certainly. A custom hook `useAuthSession` would be ideal for managing persistent session states. Here's a concise implementation:</p>
+<div class="bg-deep-charcoal rounded-lg p-3 overflow-x-auto text-[12px] font-code-md border border-border-glass mb-4">
+<p><span class="code-syntax-keyword">const</span> <span class="code-syntax-function">useAuthSession</span> = () =&gt; {</p>
+<p>  <span class="code-syntax-function">useEffect</span>(() =&gt; {</p>
+<p>    <span class="code-syntax-keyword">const</span> { data } = supabase.auth</p>
+<p>      .<span class="code-syntax-function">onAuthStateChange</span>(...)</p>
+<p>  }, []);</p>
+<p>};</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded border border-border-glass text-[11px] font-label-caps transition-all">
+<span class="material-symbols-outlined text-[16px]">visibility</span> EXPLAIN
+                                </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded border border-border-glass text-[11px] font-label-caps transition-all">
+<span class="material-symbols-outlined text-[16px]">bug_report</span> DEBUG
+                                </button>
+</div>
+</div>
+<span class="text-[10px] text-on-surface-variant ml-2 font-label-caps">10:26 AM</span>
+</div>
+</div>
+<!-- Input Field -->
+<div class="p-4 border-t border-border-glass bg-surface-container-lowest">
+<div class="relative">
+<textarea class="w-full bg-deep-charcoal border border-border-glass focus:border-neon-cyan focus:ring-0 rounded-xl p-4 text-sm resize-none custom-scrollbar transition-all placeholder-on-surface-variant/40" placeholder="Ask CodePulse to generate code..." rows="3"></textarea>
+<div class="absolute bottom-3 right-3 flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="px-4 py-1.5 bg-neon-cyan text-deep-charcoal rounded-lg font-bold text-[11px] font-label-caps hover:bg-white transition-all shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                                GENERATE CODE
+                            </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Background Atmospheric Glows -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-neon-cyan/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-electric-purple/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<script>
+        // Micro-interactions for the editor
+        document.querySelectorAll('.cursor-pointer').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simulating the AI "Thinking" state pulse speed change
+        const pulseElement = document.querySelector('.pulse-cyan');
+        let thinking = false;
+        
+        function toggleThinking() {
+            thinking = !thinking;
+            pulseElement.style.animationDuration = thinking ? '0.8s' : '2s';
+        }
+
+        // Action when "Generate Code" is clicked
+        document.querySelector('button:contains("GENERATE")')?.addEventListener('click', () => {
+            toggleThinking();
+            setTimeout(toggleThinking, 3000);
+        });
+
+        // Add proper helper for :contains if native is not available (simplified for this demo)
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if(btn.innerText.includes('GENERATE')) {
+                btn.onclick = () => {
+                    toggleThinking();
+                    setTimeout(toggleThinking, 2000);
+                }
+            }
+        });
+    </script>
+</body></html>
